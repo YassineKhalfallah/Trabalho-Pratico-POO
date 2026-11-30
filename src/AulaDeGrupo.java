@@ -200,10 +200,8 @@ public class AulaDeGrupo extends Atividade{
 
     @Override
     public String getResumoCurto() {
-        return String.format("AG %s | %02d:%02d | %.2f€",
+        return String.format("AG %s | %.2f€",
                 tipoAula,
-                tempo.getHoras(),
-                tempo.getMinutos(),
                 preco);
     }
 }

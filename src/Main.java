@@ -73,7 +73,7 @@ public class Main {
         //7)
         Hora tmp7 = new Hora(23,00);
         Data dat7 = new Data(12,12,2034);
-        AulaDeGrupo AG7 = new AulaDeGrupo("Yoga",dat7,8,tmp7,8);
+        AulaDeGrupo AG7 = new AulaDeGrupo("Spinning",dat7,9,tmp7,8);
         System.out.println(AG7);
         gym.atividades.add(AG7);
         //8)
@@ -104,6 +104,7 @@ public class Main {
         gym.marcacoes.add(mPtEmp5);
         //6)
         Marcacao mPtInd6 = new Marcacao(dat1,tmp2,AG8.getPreco()-(AG8.getPreco()*(soInd3.getDesconto()/100)),soInd3,AG8);
+        AG8.setNumeroDePessoasNaAtividade(AG8.getNumeroDePessoasNaAtividade()+1);
         gym.marcacoes.add(mPtInd6);
 
         //Meter o codigo a rodar para sempre

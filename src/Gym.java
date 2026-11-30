@@ -366,7 +366,7 @@ public class Gym {
         //inserir o valor final
         marcacao.setCustoFinal(atividadeEscolhida.getPreco()-(atividadeEscolhida.getPreco()*((socio.getDesconto())/100)));
         //indicar que ha mais uma pessoa na atividade escolhida
-        if (atividadeEscolhida.getTipoAtividade().equals("AULAS DE GRUPO")) {
+        if (atividadeEscolhida.getTipoAtividade().equals("AULA DE GRUPO")) {
             ((AulaDeGrupo)atividadeEscolhida).setNumeroDePessoasNaAtividade(((AulaDeGrupo)atividadeEscolhida).getNumeroDePessoasNaAtividade() + 1);
         }
         marcacoes.add(marcacao);
@@ -400,18 +400,14 @@ public class Gym {
         }
 
         Atividade maisPopular = null;
-        int maxCount = -1;
+        int maxCount = 0;
 
         for (Atividade a : atividades) {
             int count = 0;
-            if (a.getTipoAtividade().equals("AULAS DE GRUPO")){
-                count = ((AulaDeGrupo) a).getNumeroDePessoasNaAtividade();
-            }
-            // For PT, override count with actual bookings from unified list
-            if (a.getTipoAtividade().equals("PERSONAL TRAINING")) {
-                count = 0;
-                for (Marcacao m : marcacoes) {
-                    if (m.getAtividade() == a) count++;
+
+            for (Marcacao m : marcacoes) {
+                if (m.getAtividade() == a) {
+                    count++;
                 }
             }
 
@@ -421,7 +417,7 @@ public class Gym {
             }
         }
 
-        if (maxCount <= 0) {
+        if (maxCount == 0) {
             System.out.println("Ainda não existem marcações.");
         } else {
             System.out.println("A atividade mais popular é: " +
