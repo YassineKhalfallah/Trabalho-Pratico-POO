@@ -1,0 +1,6 @@
+INDIVIDUAL;Andre Fonseca;135642;andre@gmail.com;19
+INDIVIDUAL;Guilherme Sal;123456;sal@gmail.com;17
+INDIVIDUAL;Ines Mendes;654321;ines@gmail.com;67
+EMPRESARIO;Yassine Khalfallah;909909;yassine@gmail.com;EasyJet;748201639
+EMPRESARIO;Francisco Chumbo;654123;chumbo@gmail.com;SMTUC;374198507
+EMPRESARIO;Francisca Oliveira;234561;francisca@gmail.com;C&A;482739156
