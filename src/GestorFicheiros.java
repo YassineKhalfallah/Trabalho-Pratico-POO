@@ -8,6 +8,13 @@ public class GestorFicheiros{
 
     public static void carregarSocios(ArrayList<Socio> listaSocios){
         File S = new File("socios.txt");
+        if (!S.exists() || S.isFile()) {
+            System.out.println("Ficheiro socios.txt não encontrado. A iniciar com lista vazia.");
+            return;
+        }
+
+        int sociosCarregados = 0;
+
         try(BufferedReader br = new BufferedReader(new FileReader(S))){
             String linha;
             int numLinha = 0;
@@ -29,8 +36,9 @@ public class GestorFicheiros{
                         int idade = Integer.parseInt(partes[4].trim()); //Nao esquecer mudar abordagem a desconto para sInd calcular internamente
                         SocioIndividual sInd = new SocioIndividual(idade, nome, numeroSocio, email, 0);
                         listaSocios.add(sInd);
+                        sociosCarregados++;
                     } else if (tipo.equalsIgnoreCase("EMPRESARIO")) {
-                        if (partes.length < 7) {
+                        if (partes.length < 6) {
                             System.out.println("Socio empresarial com parametros a menos");
                             continue;
                         }
@@ -39,12 +47,13 @@ public class GestorFicheiros{
 
                         SocioEmpresario sEmp = new SocioEmpresario(nomeEmpresa, nifEmpresa, nome, numeroSocio, email);
                         listaSocios.add(sEmp);
+                        sociosCarregados++;
                     }
                 } catch (NumberFormatException e) {
                     System.out.println("Linha " + numLinha + ": número inválido (" + e.getMessage() + ")");
                 }
-                System.out.println("Sócios carregados com sucesso a partir de socios.txt");
             }
+            System.out.println("Processo concluído. Total de sócios carregados: " + sociosCarregados);  
         } catch (IOException e) {
             System.out.println("Erro ao ler o ficheiro de sócios: " + e.getMessage());
         }

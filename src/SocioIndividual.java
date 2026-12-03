@@ -20,8 +20,15 @@ public class SocioIndividual extends Socio {
      * @param desconto discount
      */
     public SocioIndividual(int idadeSocio,String nomeSocio, int numeroSocio, String emailSocio,double desconto){
-        super(nomeSocio, numeroSocio, emailSocio,desconto);
+        super(nomeSocio, numeroSocio, emailSocio,0);
         this.idadeSocio = idadeSocio;
+        if (idadeSocio < 18){
+            this.desconto = 10;
+        }else if (idadeSocio >= 65){
+            this.desconto = 15;
+        }else{
+            this.desconto = 0;
+        }
     }
     /**
      * Gets you the value of age in this class
@@ -91,6 +98,7 @@ public class SocioIndividual extends Socio {
         }while (!validarIdade);
         return idade;
     }
+
 
     @Override
     public String getTipoSocio(){
