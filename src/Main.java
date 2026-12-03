@@ -13,8 +13,10 @@ public class Main {
         String[] formacoes1 = {"Engenharia", "Mestrado", "Doutorado"};
         Instrutor instrutor1 = new Instrutor("Yassine","M", formacoes1);
         gym.instrutores.add(instrutor1);
+
         // Adicionar Socios
-        //1)
+        GestorFicheiros.carregarSocios(gym.socios);
+        /*//1)
         SocioIndividual soInd1 = new SocioIndividual(19,"Andre Fonseca",135642,"andre@gmail.com",0);
         gym.socios.add(soInd1);
         //2)
@@ -32,7 +34,7 @@ public class Main {
         //6)
         SocioEmpresario soEmp6 = new SocioEmpresario("C&A",482739156,"Francisca Oliveira",234561,"francisca@gmail.com");
         gym.socios.add(soEmp6);
-
+        */
         //Adicionar atividades
         //1)
         Hora tmp1 = new Hora(12,00);
@@ -82,8 +84,8 @@ public class Main {
         AulaDeGrupo AG8 = new AulaDeGrupo("Yoga",dat8,8,tmp8,10);
         System.out.println(AG8);
         gym.atividades.add(AG8);
+        /*
         //marcacoes
-
         //1)
         Marcacao mAgInd1 = new Marcacao(dat1,tmp2,AG7.getPreco()-(AG7.getPreco()*(soInd1.getDesconto()/100)),soInd1,AG7);
         AG7.setNumeroDePessoasNaAtividade(AG7.getNumeroDePessoasNaAtividade() + 1);
@@ -106,7 +108,7 @@ public class Main {
         Marcacao mPtInd6 = new Marcacao(dat1,tmp2,AG8.getPreco()-(AG8.getPreco()*(soInd3.getDesconto()/100)),soInd3,AG8);
         AG8.setNumeroDePessoasNaAtividade(AG8.getNumeroDePessoasNaAtividade()+1);
         gym.marcacoes.add(mPtInd6);
-
+            */
         //Meter o codigo a rodar para sempre
         while (true) {
             gym.menu(input);

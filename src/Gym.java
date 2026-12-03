@@ -51,7 +51,7 @@ public class Gym {
         System.out.println("9 - Vantagens que tem com o desconto");
         System.out.println("0 - Sai da função menu");
         System.out.println("\nDigite o indice para o metodo que quer aplicar :");
-        int n = Integer.parseInt(input.nextLine());
+        int n = Integer.parseInt(input.nextLine()); // prtoect this muber make sure it's not string and stuff (use exeption)
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
