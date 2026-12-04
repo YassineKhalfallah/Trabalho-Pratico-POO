@@ -16,25 +16,7 @@ public class Main {
 
         // Adicionar Socios
         GestorFicheiros.carregarSocios(gym.socios);
-        /*//1)
-        SocioIndividual soInd1 = new SocioIndividual(19,"Andre Fonseca",135642,"andre@gmail.com",0);
-        gym.socios.add(soInd1);
-        //2)
-        SocioIndividual soInd2 = new SocioIndividual(17,"Guilherme Sal",123456,"sal@gmail.com",10);
-        gym.socios.add(soInd2);
-        //3)
-        SocioIndividual soInd3 = new SocioIndividual(67,"Ines Mendes",654321,"ines@gmail.com",15);
-        gym.socios.add(soInd3);
-        //4)
-        SocioEmpresario soEmp4 = new SocioEmpresario("EasyJet",748201639,"Yassine Khalfallah",909909,"yassine@gmail.com");
-        gym.socios.add(soEmp4);
-        //5)
-        SocioEmpresario soEmp5 = new SocioEmpresario("SMTUC",374198507,"Francisco Chumbo",654123,"chumbo@gmail.com");
-        gym.socios.add(soEmp5);
-        //6)
-        SocioEmpresario soEmp6 = new SocioEmpresario("C&A",482739156,"Francisca Oliveira",234561,"francisca@gmail.com");
-        gym.socios.add(soEmp6);
-        */
+
         //Adicionar atividades
         //1)
         Hora tmp1 = new Hora(12,00);

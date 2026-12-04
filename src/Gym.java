@@ -50,8 +50,7 @@ public class Gym {
         System.out.println("8 - Atividade mais popular");
         System.out.println("9 - Vantagens que tem com o desconto");
         System.out.println("0 - Sai da função menu");
-        System.out.println("\nDigite o indice para o metodo que quer aplicar :");
-        int n = Integer.parseInt(input.nextLine()); // prtoect this muber make sure it's not string and stuff (use exeption)
+        int n = protectMenuNum(input, "\nDigite o indice para o metodo que quer aplicar :");
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
@@ -571,6 +570,21 @@ public class Gym {
         System.out.printf("Total de marcações: %d%n", contadorMarcacoes);
         System.out.printf("Total de gastos: %.2f€%n", totalGasto);
         System.out.printf("Total poupado: %.2f€%n", totalPoupado);
+    }
+
+    /**
+     *
+     */
+
+    public int protectMenuNum(Scanner input, String mensagem) {
+        while (true) {
+            System.out.println(mensagem);
+            try {
+                return Integer.parseInt(input.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("--- Entrada inválida: introduza um número inteiro ---");
+            }
+        }
     }
 }
 

@@ -7,8 +7,11 @@ import java.util.ArrayList;
 public class GestorFicheiros{
 
     public static void carregarSocios(ArrayList<Socio> listaSocios){
+        //File S = new File("TXT", "socios.txt");
+
+        //File S = new File("C:/Users/Yassine Khalfallah/IdeaProjects/Trabalho-Pratico-POO/TXT/socios.txt");
         File S = new File("socios.txt");
-        if (!S.exists() || S.isFile()) {
+        if (!S.exists() || !S.isFile()) {
             System.out.println("Ficheiro socios.txt não encontrado. A iniciar com lista vazia.");
             return;
         }
@@ -38,7 +41,7 @@ public class GestorFicheiros{
                         listaSocios.add(sInd);
                         sociosCarregados++;
                     } else if (tipo.equalsIgnoreCase("EMPRESARIO")) {
-                        if (partes.length < 6) {
+                        if (partes.length < 7) {
                             System.out.println("Socio empresarial com parametros a menos");
                             continue;
                         }
