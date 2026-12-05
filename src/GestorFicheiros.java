@@ -41,12 +41,12 @@ public class GestorFicheiros{
                         listaSocios.add(sInd);
                         sociosCarregados++;
                     } else if (tipo.equalsIgnoreCase("EMPRESARIO")) {
-                        if (partes.length < 7) {
-                            System.out.println("Socio empresarial com parametros a menos");
+                        if (partes.length < 6) {
+                            System.out.println("Linha " + numLinha + ": empresario com " + partes.length + " campos (preciso de 6)");
                             continue;
                         }
-                        String nomeEmpresa = partes[5].trim();
-                        int nifEmpresa = Integer.parseInt(partes[6].trim());// calcular desconto internamente
+                        String nomeEmpresa = partes[4].trim();
+                        int nifEmpresa = Integer.parseInt(partes[5].trim());// calcular desconto internamente
 
                         SocioEmpresario sEmp = new SocioEmpresario(nomeEmpresa, nifEmpresa, nome, numeroSocio, email);
                         listaSocios.add(sEmp);
