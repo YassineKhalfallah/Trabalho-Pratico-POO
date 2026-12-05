@@ -1,0 +1,3 @@
+Yassine;M;Engenharia,Mestrado,Doutorado
+Ana Silva;F;Yoga Teacher Certificate,Pilates Instructor
+Rui Costa;M;Sports Science Degree

@@ -7,9 +7,6 @@ import java.util.ArrayList;
 public class GestorFicheiros{
 
     public static void carregarSocios(ArrayList<Socio> listaSocios){
-        //File S = new File("TXT", "socios.txt");
-
-        //File S = new File("C:/Users/Yassine Khalfallah/IdeaProjects/Trabalho-Pratico-POO/TXT/socios.txt");
         File S = new File("socios.txt");
         if (!S.exists() || !S.isFile()) {
             System.out.println("Ficheiro socios.txt não encontrado. A iniciar com lista vazia.");
@@ -62,9 +59,95 @@ public class GestorFicheiros{
         }
     }
 
-    public static void carregarAtividades(ArrayList<Atividade> listaAtividades){
-        File A = new File("atividades.txt");
+    /**
+     * Loads the instructors from instrutores.txt into the given list.
+     * Expected format (one instructor per line):
+     * name;gender;formation1,formation2,...
+     *
+     * @param listaInstrutores list that will receive the loaded instructors
+     */
+    public static void carregarInstrutores(ArrayList<Instrutor> listaInstrutores){
+        File I = new File("instrutores.txt");
+        if (!I.exists() || !I.isFile()) {
+            System.out.println("File instrutores.txt not found. Starting with an empty list.");
+            return;
+        }
+        int numLinha = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(I))) {
+            String line;
+            int lineNumber = 0;
+            while ((line = br.readLine()) != null) {
+                lineNumber++;
+                if (line.isBlank()) continue;
 
+                String[] parts = line.split(";");
+                if (parts.length < 3) {
+                    System.out.println("Line " + lineNumber + ": instructor has " + parts.length + " fields (3 needed)");
+                    continue;
+                }
+                String name = parts[0].trim();
+                String gender = parts[1].trim();
+
+                // the formations are separated by commas in the third field
+                String[] formations = parts[2].split(",");
+                for (int i = 0; i < formations.length; i++) {
+                    formations[i] = formations[i].trim();
+                }
+
+                listaInstrutores.add(new Instrutor(name, gender, formations));
+                numLinha++;
+            }
+            System.out.println("Processo concluído. Total de instrutoes carregados: " + numLinha);
+        } catch (IOException e) {
+            System.out.println("Erro ao ler o ficheiro de insturores: " + e.getMessage());
+        }
+    }
+
+    public static void carregarAtividades(ArrayList<Atividade> listaAtividades) {
+        File A = new File("atividades.txt");
+        if (!A.exists() || !A.isFile()) {
+            System.out.println("File atividades.txt not found. Starting with an empty list.");
+            return;
+        }
+        int numLinha = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(A))) {
+            String line;
+            int lineNumber = 0;
+            while ((line = br.readLine()) != null) {
+                lineNumber++;
+                if (line.isBlank()) continue;
+
+                String[] parts = line.split(";");
+                if (parts.length < 5) {
+                    System.out.println("Linha" + numLinha + " mal formatada");
+                    continue;
+                }
+
+                String tipoAt = parts[0].trim();
+                String[] time = parts[1].split(":");
+                Hora tmp = new Hora(Integer.parseInt(time[0].trim()), Integer.parseInt(time[1].trim()));
+                String[] date = parts[2].split("/");
+                Data data = new Data(Integer.parseInt(date[0].trim()), Integer.parseInt(date[1].trim()), Integer.parseInt(date[2].trim()));
+                String type = parts[3].trim();
+                double preco = Double.parseDouble(parts[4].trim());
+                if (tipoAt.equalsIgnoreCase("PT")) {
+                    PersonalTraining Pt = new PersonalTraining(type, preco, tmp, data);
+                    listaAtividades.add(Pt);
+                } else if (tipoAt.equalsIgnoreCase("AG")) {
+                    if (parts.length < 6) {
+                        System.out.println("Linha " + numLinha + ": AG com " + parts.length + " campos (preciso de 6)");
+                        continue;
+                    }
+                    int maxPessoas = Integer.parseInt(parts[5].trim());
+                    AulaDeGrupo Ag = new AulaDeGrupo(type,data,preco,tmp,maxPessoas);
+                    listaAtividades.add(Ag);
+                }
+                numLinha++;
+            }
+            System.out.println("Processo concluído. Total de sócios carregados: " + numLinha);
+        } catch (IOException e) {
+            System.out.println("Erro ao ler o ficheiro de atividades: " + e.getMessage());
+        }
     }
 
     public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes){}

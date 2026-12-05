@@ -10,9 +10,7 @@ public class Main {
         Gym gym = new Gym();
 
         // Adicionar Instutor
-        String[] formacoes1 = {"Engenharia", "Mestrado", "Doutorado"};
-        Instrutor instrutor1 = new Instrutor("Yassine","M", formacoes1);
-        gym.instrutores.add(instrutor1);
+        GestorFicheiros.carregarInstrutores(gym.instrutores);
 
         // Adicionar Socios
         GestorFicheiros.carregarSocios(gym.socios);

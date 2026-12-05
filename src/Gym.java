@@ -573,9 +573,12 @@ public class Gym {
     }
 
     /**
+     * Asks the user for an integer, repeating until a valid value is entered.
      *
+     * @param input Scanner used to read the input
+     * @param mensagem text to show to the user
+     * @return the integer entered by the user
      */
-
     public int protectMenuNum(Scanner input, String mensagem) {
         while (true) {
             System.out.println(mensagem);
