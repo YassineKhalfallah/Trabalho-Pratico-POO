@@ -3,6 +3,10 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 public class GestorFicheiros{
 
@@ -112,9 +116,7 @@ public class GestorFicheiros{
         int numLinha = 0;
         try (BufferedReader br = new BufferedReader(new FileReader(A))) {
             String line;
-            int lineNumber = 0;
             while ((line = br.readLine()) != null) {
-                lineNumber++;
                 if (line.isBlank()) continue;
 
                 String[] parts = line.split(";");
@@ -150,8 +152,27 @@ public class GestorFicheiros{
         }
     }
 
-    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes){}
+    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes){
+        File M = new File("marcacoes.txt");
+        if (!M.exists() || !M.isFile()) {
+            System.out.println("File marcacoes.obj not found. Starting with an empty list.");
+            return;
+        }
 
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(m))) {
+            ArrayList<Marcacao> lidas = (ArrayList<Marcacao>) ois.readObject();
+            listaMarcacoes.addAll(lidas);
+            System.out.println("Processo concluído. Total de marcações carregadas: " + lidas.size());
+        }catch (IOException e){
+            System.out.println("Erro ao ler o ficheiro de marcações: " + e.getMessage());
+        }
+    }
 
-
-}
+    public static void guardarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
+    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("marcacoes.obj"))) {
+        oos.writeObject(listaMarcacoes);
+        System.out.println("Marcações guardadas: " + listaMarcacoes.size());
+    } catch (IOException e) {
+        System.out.println("Erro ao guardar o ficheiro de marcações: " + e.getMessage());
+    }
+    }
