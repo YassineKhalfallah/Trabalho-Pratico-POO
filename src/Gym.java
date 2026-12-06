@@ -64,6 +64,7 @@ public class Gym {
         else if (n == 9) this.valoresSocio();
         else if (n == 10) this.faturacao();
         else if(n == 0){
+            guardarDados();
             System.out.println("Programa finalizado");
             input.close();
             System.exit(0);
@@ -524,13 +525,11 @@ public class Gym {
             else if(socio.getTipoSocio().equals("SOCIO EMPRESARIO")) Emp++;
             else continue;
         }
-
         for (Atividade atividade: atividades) {
             if(atividade.getTipoAtividade().equals("PERSONAL TRAINING")) PT++;
             else if (atividade.getTipoAtividade().equals("AULA DE GRUPO")) AG++;
             else continue;
         }
-
         System.out.println("\n--- RESUMO DE ATIVIDADES ---\n");
         System.out.println("No nosso ginasio existem:\nSocios Individuais: "+ Ind +
                 "\nSocios Empresarios: "+ Emp +
@@ -638,10 +637,14 @@ public class Gym {
             System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
     }
-
+    /**
+     * Displays the total revenue of the gym, grouped by activity category
+     * (group classes and personal training sessions), followed by the overall total.
+     * Prints a message and returns if there are no members registered.
+     */
     private void faturacao(){
-        if (socios.isEmpty()) {
-            System.out.println("--- AINDA NAO TEM SOCIOS ---");
+        if (marcacoes.isEmpty()) {
+            System.out.println("--- AINDA NAO TEM MARCACOES ---");
             return;
         }
         double despesaPT = 0.0;
@@ -660,10 +663,10 @@ public class Gym {
         System.out.printf("Sessões de personal training: %.2f €%n", despesaPT);
         System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
+
     /**
-     * sddd
-     * 
-     * 
+     * Loads the application data from the files.
+     * Instructors are loaded before activities, since each activity depends on an instructor.
      */
     void carregarDados(){
         GestorFicheiros.carregarInstrutores(instrutores);
@@ -671,11 +674,10 @@ public class Gym {
         GestorFicheiros.carregarAtividades(atividades);
         GestorFicheiros.carregarMarcacoes(marcacoes);
     }
+
     /**
-     * 
-     * 
-     * 
-    */
+     * Saves the bookings to the object file, replacing its previous contents.
+     */
     private void guardarDados() { //para por no menu!!
         GestorFicheiros.guardarMarcacoes(marcacoes);
     }
