@@ -3,6 +3,28 @@ import java.util.Scanner;
  * @see Socio
  */
 public class SocioIndividual extends Socio {
+
+    /** Discount (in %) given to individual members under 18. */
+    public static final double DESCONTO_MENOR = 10;
+
+    /** Discount (in %) given to individual members aged 65 or over. */
+    public static final double DESCONTO_SENIOR = 15;
+
+    /** Discount (in %) given to individual members aged 18 to 64 (no discount). */
+    public static final double DESCONTO_NENHUM = 0;
+
+    /** Age from which a member is no longer considered a minor (members below it get a discount). */
+    public static final int IDADE_ADULTO = 18;
+
+    /** Age from which a member is considered a senior (this age and above get a discount). */
+    public static final int IDADE_SENIOR = 65;
+
+    /** Minimum age accepted when registering an individual member. */
+    public static final int IDADE_MINIMA = 14;
+
+    /** Maximum age accepted when registering an individual member. */
+    public static final int IDADE_MAXIMA = 130;
+
     /**
      * I set {@code idadeSocio} as private because it's in the last subclass
      */
@@ -22,12 +44,12 @@ public class SocioIndividual extends Socio {
     public SocioIndividual(int idadeSocio,String nomeSocio, int numeroSocio, String emailSocio,double desconto){
         super(nomeSocio, numeroSocio, emailSocio,0);
         this.idadeSocio = idadeSocio;
-        if (idadeSocio < 18){
-            this.desconto = 10;
-        }else if (idadeSocio >= 65){
-            this.desconto = 15;
+        if (idadeSocio < IDADE_ADULTO){
+            this.desconto = DESCONTO_MENOR;
+        }else if (idadeSocio >= IDADE_SENIOR){
+            this.desconto = DESCONTO_SENIOR;
         }else{
-            this.desconto = 0;
+            this.desconto = DESCONTO_NENHUM;
         }
     }
     /**
@@ -69,33 +91,36 @@ public class SocioIndividual extends Socio {
     }
 
     /**
-     * The function makes sure that the age of the person is not a negative number.
-     * @param idade age of member
-     * @return true if the age is positive
+     * Checks that the age is within the accepted range (14 to 130).
+     *
+     * @param idade age of the member
+     * @return true if the age is valid
      */
-    private boolean isIdadeNaoNega(int idade){
-        boolean ida = true;
-        if ((idade<14) || (idade>130)) ida = false;
-        return ida;
+    private boolean isIdadeValida(int idade) {
+        return idade >= IDADE_MINIMA && idade <= IDADE_MAXIMA;
     }
 
     /**
-     * Asks the user to give his age, However it will get checked at the function {@link isIdadeNaoNega},
-     * if after the verification the age is valid, you will get it at the return, otherwise it will keep asking you again.
-     * @return int idadeSocio
-     * @param input Scanner name
+     * Asks the user for his age, repeating until the value is a valid integer
+     * and passes {@link isIdadeValida}.
+     *
+     * @param input Scanner used to read the input
+     * @return the age entered by the user
      */
-    public int setIdade(Scanner input){
-        boolean validarIdade = true;
-        int idade;
-        int i = 0;
-        do {
-            if (i==0) System.out.println("Digite a sua idade: ");
-            else System.out.println("--IDADE INVALIDO--\nDigite a sua idade: ");
-            idade = Integer.parseInt(input.nextLine());
-            validarIdade = isIdadeNaoNega(idade);
-            i++;
-        }while (!validarIdade);
+    public int setIdade(Scanner input) {
+        int idade = 0;
+        boolean valido = false;
+
+        while (!valido) {
+            System.out.println("Digite a sua idade: ");
+            try {
+                idade = Integer.parseInt(input.nextLine().trim());
+                valido = isIdadeValida(idade);
+                if (!valido) System.out.println("--IDADE INVALIDA--");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza um numero inteiro--");
+            }
+        }
         return idade;
     }
 

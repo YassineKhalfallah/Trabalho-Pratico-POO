@@ -5,6 +5,7 @@ import java.util.ArrayList;
  * This class {@code Gym} contains all the information and methods to manage a gym
  */
 public class Gym {
+
     /**
      * I set {@code instrutores} as protected because it will be used in other classes
      */
@@ -50,7 +51,7 @@ public class Gym {
         System.out.println("8 - Atividade mais popular");
         System.out.println("9 - Vantagens que tem com o desconto");
         System.out.println("0 - Sai da função menu");
-        int n = protectMenuNum(input, "\nDigite o indice para o metodo que quer aplicar :");
+        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,9);
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
@@ -133,16 +134,16 @@ public class Gym {
                     socioInd.setEmailSocio(email);
                     System.out.println("--- Email esta dado ---");
                     // set discount
-                    if (socioInd.getIdadeSocio() < 18) {
-                        socioInd.setDesconto(10);
+                    if (socioInd.getIdadeSocio() < socioInd.IDADE_ADULTO) {
+                        socioInd.setDesconto(socioInd.DESCONTO_MENOR);
                     }
-                    else if (socioInd.getIdadeSocio() >= 65) {
-                        socioInd.setDesconto(15);
+                    else if (socioInd.getIdadeSocio() >= socioInd.IDADE_SENIOR) {
+                        socioInd.setDesconto(socioInd.DESCONTO_SENIOR);
                     }
                     // add the socio individual na list
                     socios.add(socioInd);
                     // Going to get you the info about Socio Individual
-                    System.out.println(socioInd.toString());
+                    System.out.println(socioInd);
                     valid = false;
 
                 }
@@ -170,15 +171,15 @@ public class Gym {
                     socioEmp.setNomeEmpresa(input.nextLine());
                     // set company's NIF
 
-                    boolean validade = true;
-                    while(validade) {
-                        System.out.println("Digite o NIF da sua  empresa: ");
-                        socioEmp.setNifEmpresa(Integer.parseInt(input.nextLine()));
-                        validade = !socioEmp.isNIFValido();
-                    }
+                    boolean nifValido;
+                    do {
+                        socioEmp.setNifEmpresa(lerInteiro(input, "Digite o NIF da sua empresa: "));
+                        nifValido = socioEmp.isNIFValido();
+                        if (!nifValido) System.out.println("NIF invalido: deve ter " + SocioEmpresario. NIF_DIGITOS + " digitos");
+                    } while (!nifValido);
 
                     // set Identification Number
-                    validade = true;
+                    boolean validade = true;
                     int num;
                     while(validade) {
                         num = socioEmp.gerarNumSocio();
@@ -187,16 +188,14 @@ public class Gym {
                     }
                     System.out.println("--- Numero de Socio esta dado ---");
                     // atribuir o desconto para socioEmpresario
-                    socioEmp.setDesconto(20);
+                    socioEmp.setDesconto(socioEmp.DESCONTO_EMPRESA);
                     // add the socio individual na lista
                     socios.add(socioEmp);
                     // Going to get you the info about Socio da Empresa
-                    System.out.println(socioEmp.toString());
+                    System.out.println(socioEmp);
                     valid = false;
                 }
-                else {
-                    valid = tipoErrado(input);
-                }
+                else valid = tipoErrado(input);
             }
 
             // Instrutor
@@ -217,7 +216,7 @@ public class Gym {
                 //add the instructor to the list of instructors
                 instrutores.add(instrutor);
                 // Going to get you the info about instructor
-                System.out.println(instrutor.toString());
+                System.out.println(instrutor);
                 valid = false;
 
             }
@@ -229,7 +228,7 @@ public class Gym {
                     valid = false;
                     System.out.println("--- MARCAÇÃO CANCELADA ---");
                 }
-                else {valid = true;}
+                else valid = true;
             }
         }
     }
@@ -293,7 +292,7 @@ public class Gym {
                 //add the group lesson to the list of Group Lessons
                 atividades.add(aulaGrupo);
                 // Going to get you the info about the new Group Lesson created
-                System.out.println(aulaGrupo.toString());
+                System.out.println(aulaGrupo);
                 valid = false;
             }
             else if(tipoAtividade.equals("PERSONAL TRAINING") || tipoAtividade.equals("PT")){
@@ -312,7 +311,7 @@ public class Gym {
                 //add the group lesson to the list of Group Lessons
                 atividades.add(personalTrain);
                 // Going to get you the info about the new Group Lesson created
-                System.out.println(personalTrain.toString());
+                System.out.println(personalTrain);
                 valid = false;
             }
             else {
@@ -353,8 +352,8 @@ public class Gym {
             System.out.println(i+")\n"+atividade.toString()+"\n");
             i++;
         }
-        System.out.print("Indique o índice da atividade desejada: ");
-        int idx = Integer.parseInt(input.nextLine().trim()) - 1;
+
+        int idx = lerInteiro(input, "Indique o índice da atividade desejada: ", 1, atividades.size()) - 1;
         Atividade atividadeEscolhida = atividades.get(idx);
 
         //adicionar o dinheira nas despesas do socio
@@ -456,25 +455,18 @@ public class Gym {
     }
 
     /**
-     * Asks the user to give his Id number, However this info will get checked at the functions {@link doesIdExist}
-     * if after the verification the Id number given exist in the list of Individual members, you will get it at the return, otherwise it will keep asking you again.
-     * @return Id number of socio Individual
-     * @param input Scanner name
-     * */
+     * Asks the user for a member number until it belongs to an existing member.
+     *
+     * @param input Scanner used to read the input
+     * @return the number of an existing member
+     */
     private int pedirIdNum(Scanner input) {
-        boolean valid = true;
-        int numID = 0;
-        int i = 0;
-        while (valid) {
-            if(i == 0) System.out.println("Indica o seu numero identificador :");
-            else {System.out.println("Numero nao existe na lista de socio!!!\nTenta novamente :");}
-            numID = Integer.parseInt(input.nextLine());
-            valid = !doesIdExist(numID);
-            i++;
+        int numID = lerInteiro(input, "Indica o seu numero identificador :");
+        while (!doesIdExist(numID)) {
+            numID = lerInteiro(input, "Numero nao existe na lista de socios!!!\nTenta novamente :");
         }
         return numID;
     }
-
 
     /**
      * This function will tell the user that his input for the type of member was wrong and asks him if he is  willing to get out of the function.
@@ -535,8 +527,7 @@ public class Gym {
      * @param input Scanner name
      */
     public void valoresSocio(Scanner input) {
-        System.out.print("Indica o seu numero identificador : ");
-        int numSocio = Integer.parseInt(input.nextLine().trim());
+        int numSocio = lerInteiro(input, "Indica o seu numero identificador : ");
 
         Socio socioEncontrado = null;
         for (Socio s : socios) {
@@ -576,17 +567,33 @@ public class Gym {
      * Asks the user for an integer, repeating until a valid value is entered.
      *
      * @param input Scanner used to read the input
-     * @param mensagem text to show to the user
+     * @param message text to show to the user
      * @return the integer entered by the user
      */
-    public int protectMenuNum(Scanner input, String mensagem) {
+    private int lerInteiro(Scanner input, String message) {
         while (true) {
-            System.out.println(mensagem);
+            System.out.println(message);
             try {
                 return Integer.parseInt(input.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("--- Entrada inválida: introduza um número inteiro ---");
             }
+        }
+    }
+    /**
+     * Asks the user for an integer between min and max (inclusive), repeating until the value is valid.
+     *
+     * @param input Scanner used to read the input
+     * @param message text to show to the user
+     * @param min smallest accepted value
+     * @param max largest accepted value
+     * @return the integer entered by the user
+     */
+    private int lerInteiro(Scanner input, String message, int min, int max) {
+        while (true) {
+            int n = lerInteiro(input, message);
+            if (n >= min && n <= max) return n;
+            System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
     }
 }

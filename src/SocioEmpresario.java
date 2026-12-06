@@ -3,6 +3,13 @@
  */
 public class SocioEmpresario extends Socio{
 
+    /** Number of digits of a Portuguese NIF. */
+    /** Number of digits of a Portuguese NIF. */
+    public static final int NIF_DIGITOS = 9;
+
+    /** Discount (in %) given to every company member. */
+    public static final double DESCONTO_EMPRESA = 20;
+
     /**
      * I set {@code nomeEmpresa} as private because it's in the last subclass
      */
@@ -27,7 +34,7 @@ public class SocioEmpresario extends Socio{
      * @param emailSocio email of member
      */
     public SocioEmpresario(String nomeEmpresa, int nifEmpresa, String nomeSocio, int numeroSocio, String emailSocio) {
-        super(nomeSocio, numeroSocio, emailSocio,20);
+        super(nomeSocio, numeroSocio, emailSocio,DESCONTO_EMPRESA);
         this.nomeEmpresa = nomeEmpresa;
         this.nifEmpresa = nifEmpresa;
     }
@@ -94,14 +101,9 @@ public class SocioEmpresario extends Socio{
      * @return true in case companies contains
      */
     public boolean isNIFValido() {
-        if (nifEmpresa > 99999999 && nifEmpresa < 1000000000) {
-            System.out.println("NIF Valido");
-            return true;
-        } else {
-            System.out.println("NIF Invalido, digite outra vez o NIF da sua empresa");
-            return false;
-        }
+        return nifEmpresa > 0 && String.valueOf(nifEmpresa).length() == NIF_DIGITOS;
     }
+
 
     @Override
     public String getTipoSocio(){

@@ -5,6 +5,7 @@ import java.util.ArrayList;
  * @see Pessoa
  */
 public abstract class Socio extends Pessoa {
+
     /**
      * Will I'll be using numeroSocio in other class, I'll need it to be as protected
      */
