@@ -8,9 +8,9 @@ import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-public class GestorFicheiros{
+public class GestorFicheiros {
 
-    public static void carregarSocios(ArrayList<Socio> listaSocios){
+    public static void carregarSocios(ArrayList<Socio> listaSocios) {
         File S = new File("socios.txt");
         if (!S.exists() || !S.isFile()) {
             System.out.println("Ficheiro socios.txt não encontrado. A iniciar com lista vazia.");
@@ -19,10 +19,10 @@ public class GestorFicheiros{
 
         int sociosCarregados = 0;
 
-        try(BufferedReader br = new BufferedReader(new FileReader(S))){
+        try (BufferedReader br = new BufferedReader(new FileReader(S))) {
             String linha;
             int numLinha = 0;
-            while((linha = br.readLine()) != null) {
+            while ((linha = br.readLine()) != null) {
                 numLinha++;
                 if (linha.isBlank()) continue;
                 try {
@@ -57,7 +57,7 @@ public class GestorFicheiros{
                     System.out.println("Linha " + numLinha + ": número inválido (" + e.getMessage() + ")");
                 }
             }
-            System.out.println("Processo concluído. Total de sócios carregados: " + sociosCarregados);  
+            System.out.println("Processo concluído. Total de sócios carregados: " + sociosCarregados);
         } catch (IOException e) {
             System.out.println("Erro ao ler o ficheiro de sócios: " + e.getMessage());
         }
@@ -70,7 +70,7 @@ public class GestorFicheiros{
      *
      * @param listaInstrutores list that will receive the loaded instructors
      */
-    public static void carregarInstrutores(ArrayList<Instrutor> listaInstrutores){
+    public static void carregarInstrutores(ArrayList<Instrutor> listaInstrutores) {
         File I = new File("instrutores.txt");
         if (!I.exists() || !I.isFile()) {
             System.out.println("File instrutores.txt not found. Starting with an empty list.");
@@ -120,7 +120,7 @@ public class GestorFicheiros{
                 if (line.isBlank()) continue;
 
                 String[] parts = line.split(";");
-                if (parts.length < 5) {
+                if (parts.length < 6) {
                     System.out.println("Linha" + numLinha + " mal formatada");
                     continue;
                 }
@@ -130,18 +130,19 @@ public class GestorFicheiros{
                 Hora tmp = new Hora(Integer.parseInt(time[0].trim()), Integer.parseInt(time[1].trim()));
                 String[] date = parts[2].split("/");
                 Data data = new Data(Integer.parseInt(date[0].trim()), Integer.parseInt(date[1].trim()), Integer.parseInt(date[2].trim()));
-                String type = parts[3].trim();
-                double preco = Double.parseDouble(parts[4].trim());
+                int dur = Integer.parseInt(parts[3].trim());
+                String type = parts[4].trim();
+                double preco = Double.parseDouble(parts[5].trim());
                 if (tipoAt.equalsIgnoreCase("PT")) {
-                    PersonalTraining Pt = new PersonalTraining(type, preco, tmp, data);
+                    PersonalTraining Pt = new PersonalTraining(type, preco, tmp, data, dur);
                     listaAtividades.add(Pt);
                 } else if (tipoAt.equalsIgnoreCase("AG")) {
-                    if (parts.length < 6) {
+                    if (parts.length < 7) {
                         System.out.println("Linha " + numLinha + ": AG com " + parts.length + " campos (preciso de 6)");
                         continue;
                     }
-                    int maxPessoas = Integer.parseInt(parts[5].trim());
-                    AulaDeGrupo Ag = new AulaDeGrupo(type,data,preco,tmp,maxPessoas);
+                    int maxPessoas = Integer.parseInt(parts[6].trim());
+                    AulaDeGrupo Ag = new AulaDeGrupo(type, data, preco, tmp, maxPessoas, dur);
                     listaAtividades.add(Ag);
                 }
                 numLinha++;
@@ -152,27 +153,28 @@ public class GestorFicheiros{
         }
     }
 
-    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes){
+    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
         File M = new File("marcacoes.txt");
         if (!M.exists() || !M.isFile()) {
             System.out.println("File marcacoes.obj not found. Starting with an empty list.");
             return;
         }
 
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(m))) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(M))) {
             ArrayList<Marcacao> lidas = (ArrayList<Marcacao>) ois.readObject();
             listaMarcacoes.addAll(lidas);
             System.out.println("Processo concluído. Total de marcações carregadas: " + lidas.size());
-        }catch (IOException e){
+        } catch (IOException e) {
             System.out.println("Erro ao ler o ficheiro de marcações: " + e.getMessage());
         }
     }
 
     public static void guardarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
-    try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("marcacoes.obj"))) {
-        oos.writeObject(listaMarcacoes);
-        System.out.println("Marcações guardadas: " + listaMarcacoes.size());
-    } catch (IOException e) {
-        System.out.println("Erro ao guardar o ficheiro de marcações: " + e.getMessage());
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("marcacoes.obj"))) {
+            oos.writeObject(listaMarcacoes);
+            System.out.println("Marcações guardadas: " + listaMarcacoes.size());
+        } catch (IOException e) {
+            System.out.println("Erro ao guardar o ficheiro de marcações: " + e.getMessage());
+        }
     }
-    }
+}

@@ -9,6 +9,11 @@ public abstract class Atividade {
     protected double preco;
 
     /**
+     * I'll be using {@code duracao} in other class, I'll need it to be as protected
+     */
+    protected int duracao;
+
+    /**
      * I'll be using {@code hora} in other class, I'll need it to be as protected
      */
     protected Hora tempo;
@@ -28,11 +33,13 @@ public abstract class Atividade {
      * @param preco price
      * @param tempo time
      * @param date date
+     * @param duracao duration of an activity in minutes
      */
-    public Atividade(double preco, Hora tempo, Data date){
+    public Atividade(double preco, Hora tempo, Data date, int duracao){
         this.preco = preco;
         this.tempo = tempo;
         this.date = date;
+        this.duracao = duracao;
     }
 
     /**
@@ -83,6 +90,22 @@ public abstract class Atividade {
      */
     public void setDate(Data date){
         this.date = date;
+    }
+
+    /**
+     * Gets you the value of duration of an activity in minutes in this class
+     * @return duracao
+     */
+    public int getDuracao(){
+        return duracao;
+    }
+
+    /**Once we did set the variable as protected in case of willing to change the value of this parameter
+     * in a class where we have no access to it, use this function {@link setDuracao}
+     * @param duracao duration of an activity in minutes
+     */
+    public void setDuracao(int duracao){
+        this.duracao = duracao;
     }
 
     public abstract String getTipoAtividade();

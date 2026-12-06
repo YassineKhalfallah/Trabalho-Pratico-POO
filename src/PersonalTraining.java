@@ -19,9 +19,10 @@ public class PersonalTraining extends Atividade{
      * @param tempo time
      * @param tipoTraining Training type
      * @param date date
+     * @param duracao duration of an activity in minutes
      */
-    public PersonalTraining(String tipoTraining , double preco , Hora tempo , Data date){
-        super(preco , tempo , date);
+    public PersonalTraining(String tipoTraining , double preco , Hora tempo , Data date, int duracao){
+        super(preco , tempo , date, duracao);
         this.tipoTraining = tipoTraining;
     }
 

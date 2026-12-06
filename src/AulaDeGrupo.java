@@ -31,9 +31,10 @@ public class AulaDeGrupo extends Atividade{
      * @param tempo time
      * @param capacidadeMaxima maximum capacity
      * @param data date
+     * @param duracao duration of an activity in minutes
      */
-    public AulaDeGrupo(String tipoAula, Data data, double preco, Hora tempo, int capacidadeMaxima) {
-        super(preco, tempo, data);
+    public AulaDeGrupo(String tipoAula, Data data, double preco, Hora tempo, int capacidadeMaxima, int duracao) {
+        super(preco, tempo, data,duracao);
         this.tipoAula = tipoAula;
         this.capacidadeMaxima = capacidadeMaxima;
         this.numeroDePessoasNaAtividade = 0;

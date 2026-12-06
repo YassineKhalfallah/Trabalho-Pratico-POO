@@ -286,11 +286,15 @@ public class Gym {
                 Data ndata = new Data();
                 ndata = ndata.setDataDaAtividade(input);
                 aulaGrupo.setDate(ndata);
+                //set duracao
+                int duracao = pedirDuracao(input);
+                aulaGrupo.setDuracao(duracao);
                 // set capacidadeMaxima da aula
                 aulaGrupo.setCapacidadeMaxima(aulaGrupo.setCapDaAula(input));
 
                 //add the group lesson to the list of Group Lessons
                 atividades.add(aulaGrupo);
+
                 // Going to get you the info about the new Group Lesson created
                 System.out.println(aulaGrupo);
                 valid = false;
@@ -308,8 +312,14 @@ public class Gym {
                 Data ndata = new Data();
                 ndata = ndata.setDataDaAtividade(input);
                 personalTrain.setDate(ndata);
+
+                //set duracao
+                int duracao = pedirDuracao(input);
+                personalTrain.setDuracao(duracao);
+
                 //add the group lesson to the list of Group Lessons
                 atividades.add(personalTrain);
+
                 // Going to get you the info about the new Group Lesson created
                 System.out.println(personalTrain);
                 valid = false;
@@ -466,6 +476,21 @@ public class Gym {
             numID = lerInteiro(input, "Numero nao existe na lista de socios!!!\nTenta novamente :");
         }
         return numID;
+    }
+
+    /**
+     * Asks the user for the duration of the activity in minutes, until it is a positive integer.
+     *
+     * @param input Scanner used to read the input
+     * @return the duration in minutes
+     */
+    private int pedirDuracao(Scanner input) {
+        int dur = lerInteiro(input, "Digite a duracao da aula de grupo (em minutos): ");
+        while (dur <= 0) {
+            System.out.println("--- Duracao invalida: tem de ser maior que 0 ---");
+            dur = lerInteiro(input, "Digite a duracao da aula de grupo (em minutos): ");
+        }
+        return dur;
     }
 
     /**
