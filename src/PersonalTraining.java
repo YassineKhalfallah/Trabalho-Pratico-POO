@@ -67,10 +67,10 @@ public class PersonalTraining extends Atividade{
         return "Sessao de treino marcada para " + tempo.getHoras() +
                 "h e " + tempo.getMinutos() +
                 "min\nno dia " + date.getDia() + "/" + date.getMes() + "/" + date.getAno() +
-                "\ntem duração de :"+ duracao +" min"+
-                "\ndo tipo "+ tipoTraining+
-                "\nO instrutor é "+ instrutor +
-                ",\ncusta "+ preco +"€\n";
+                "\ntem duração de: "+ duracao +" min"+
+                "\ndo tipo "+ tipoTraining.toUpperCase() +
+                ".\nO instrutor é "+ instrutor +
+                ",\ne a sessão custa "+ preco +"€\n";
     }
 
     /**

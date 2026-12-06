@@ -243,11 +243,13 @@ public class Gym {
      * Prints all the Instructors in the list, using {@link toString} created in the class of {@code Instrutor}
      */
     public  void listaInstrutores() {
+        int i = 1;
         if (instrutores.isEmpty()) System.out.println("---AINDA NAO TEM INSTRUTORES---");
         else {
             System.out.println("--- Lista de  instrutores ---");
             for (Instrutor instrutor : instrutores) {
-                System.out.println(instrutor.toString());
+                System.out.println(i+")\n"+instrutor.toString()+"\n");
+                i++;
             }
         }
     }
@@ -296,17 +298,11 @@ public class Gym {
                 int duracao = pedirDuracao(input);
                 aulaGrupo.setDuracao(duracao);
                 // listar socios
-                int i = 1;
-                System.out.println("Instutores Disponiveis :");
-                for (Instrutor instrutor : instrutores) {
-                    System.out.println(i+")\n"+instrutor.toString()+"\n");
-                    i++;
-                }
-
+                listaInstrutores();
                 int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
                 Instrutor instrutorEscolhida = instrutores.get(idx);
-
                 aulaGrupo.setInstrutor(instrutorEscolhida.getNomePessoa());
+
                 // set capacidadeMaxima da aula
                 aulaGrupo.setCapacidadeMaxima(aulaGrupo.setCapDaAula(input));
 
@@ -335,13 +331,7 @@ public class Gym {
                 int duracao = pedirDuracao(input);
                 personalTrain.setDuracao(duracao);
                 // listar socios
-                int i = 1;
-                System.out.println("Instutores Disponiveis :");
-                for (Instrutor instrutor : instrutores) {
-                    System.out.println(i+")\n"+instrutor.toString()+"\n");
-                    i++;
-                }
-
+                listaInstrutores();
                 int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
                 Instrutor instrutorEscolhida = instrutores.get(idx);
 

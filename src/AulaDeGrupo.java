@@ -121,10 +121,10 @@ public class AulaDeGrupo extends Atividade{
                 "h e " + tempo.getMinutos() +
                 "min\nno dia : "+date.getDia()+"/"+date.getMes()+"/"+date.getAno()+
                 "\ntem duração de :"+ duracao +" min"+
-                "\ndo tipo " + tipoAula +
-                "\nO instrutor é "+ instrutor +
+                "\ndo tipo " + tipoAula.toUpperCase() +
+                ".\nO instrutor é "+ instrutor +
                 ",\ncusta " + preco +
-                "€ esta na aula " + numeroDePessoasNaAtividade +
+                "€ está na aula " + numeroDePessoasNaAtividade +
                 " pessoas e o limite maximo de pessoas é " + capacidadeMaxima +".\n";
     }
 
