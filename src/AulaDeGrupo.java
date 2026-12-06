@@ -33,8 +33,8 @@ public class AulaDeGrupo extends Atividade{
      * @param data date
      * @param duracao duration of an activity in minutes
      */
-    public AulaDeGrupo(String tipoAula, Data data, double preco, Hora tempo, int capacidadeMaxima, int duracao) {
-        super(preco, tempo, data,duracao);
+    public AulaDeGrupo(String tipoAula, Data data, double preco, Hora tempo, int capacidadeMaxima, int duracao, String instrutor) {
+        super(preco, tempo, data,duracao,instrutor);
         this.tipoAula = tipoAula;
         this.capacidadeMaxima = capacidadeMaxima;
         this.numeroDePessoasNaAtividade = 0;
@@ -120,10 +120,12 @@ public class AulaDeGrupo extends Atividade{
         return "Aula de grupo marcada para " + tempo.getHoras() +
                 "h e " + tempo.getMinutos() +
                 "min\nno dia : "+date.getDia()+"/"+date.getMes()+"/"+date.getAno()+
-                "\ndo tipo " + getTipoAula() +
-                ",\ncusta " + getPreco() +
-                "€ esta na aula " + getNumeroDePessoasNaAtividade() +
-                " pessoas e o limite maximo de pessoas é " + getCapacidadeMaxima()+".\n";
+                "\ntem duração de :"+ duracao +" min"+
+                "\ndo tipo " + tipoAula.toUpperCase() +
+                ".\nO instrutor é "+ instrutor +
+                ",\ncusta " + preco +
+                "€ está na aula " + numeroDePessoasNaAtividade +
+                " pessoas e o limite maximo de pessoas é " + capacidadeMaxima +".\n";
     }
 
     /**

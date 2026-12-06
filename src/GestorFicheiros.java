@@ -145,7 +145,7 @@ public class GestorFicheiros {
                 if (line.isBlank()) continue;
 
                 String[] parts = line.split(";");
-                if (parts.length < 6) {
+                if (parts.length < 7) {
                     System.out.println("Linha" + numLinha + " mal formatada");
                     continue;
                 }
@@ -156,18 +156,19 @@ public class GestorFicheiros {
                 String[] date = parts[2].split("/");
                 Data data = new Data(Integer.parseInt(date[0].trim()), Integer.parseInt(date[1].trim()), Integer.parseInt(date[2].trim()));
                 int dur = Integer.parseInt(parts[3].trim());
-                String type = parts[4].trim();
-                double preco = Double.parseDouble(parts[5].trim());
+                String instructorName = parts[4].trim();
+                String type = parts[5].trim();
+                double preco = Double.parseDouble(parts[6].trim());
                 if (tipoAt.equalsIgnoreCase("PT")) {
-                    PersonalTraining Pt = new PersonalTraining(type, preco, tmp, data, dur);
+                    PersonalTraining Pt = new PersonalTraining(type, preco, tmp, data, dur,instructorName);
                     listaAtividades.add(Pt);
                 } else if (tipoAt.equalsIgnoreCase("AG")) {
-                    if (parts.length < 7) {
+                    if (parts.length < 8) {
                         System.out.println("Linha " + numLinha + ": AG com " + parts.length + " campos (preciso de 6)");
                         continue;
                     }
-                    int maxPessoas = Integer.parseInt(parts[6].trim());
-                    AulaDeGrupo Ag = new AulaDeGrupo(type, data, preco, tmp, maxPessoas, dur);
+                    int maxPessoas = Integer.parseInt(parts[7].trim());
+                    AulaDeGrupo Ag = new AulaDeGrupo(type, data, preco, tmp, maxPessoas, dur,instructorName);
                     listaAtividades.add(Ag);
                 }
                 numLinha++;

@@ -50,9 +50,11 @@ public class Gym {
         System.out.println("7 - Resumo De Atividades");
         System.out.println("8 - Atividade mais popular");
         System.out.println("9 - Vantagens que tem com o desconto");
+        System.out.println("10 - Faturação");
+        System.out.println("11 - O sócio que mais poupou");
 
         System.out.println("0 - Sai da função menu");
-        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,20);
+        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,11);
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
@@ -63,7 +65,9 @@ public class Gym {
         else if (n == 8) this.maisPopular();
         else if (n == 9) this.valoresSocio();
         else if (n == 10) this.faturacao();
+        else if (n == 11) this.maisPoupado();
         else if(n == 0){
+            guardarDados();
             System.out.println("Programa finalizado");
             input.close();
             System.exit(0);
@@ -170,11 +174,13 @@ public class Gym {
      * Prints all the Instructors in the list, using {@link toString} created in the class of {@code Instrutor}
      */
     public  void listaInstrutores() {
+        int i = 1;
         if (instrutores.isEmpty()) System.out.println("---AINDA NAO TEM INSTRUTORES---");
         else {
             System.out.println("--- Lista de  instrutores ---");
             for (Instrutor instrutor : instrutores) {
-                System.out.println(instrutor.toString());
+                System.out.println(i+")\n"+instrutor.toString()+"\n");
+                i++;
             }
         }
     }
@@ -222,6 +228,12 @@ public class Gym {
                 //set duracao
                 int duracao = pedirDuracao(input);
                 aulaGrupo.setDuracao(duracao);
+                // listar socios
+                listaInstrutores();
+                int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
+                Instrutor instrutorEscolhida = instrutores.get(idx);
+                aulaGrupo.setInstrutor(instrutorEscolhida.getNomePessoa());
+
                 // set capacidadeMaxima da aula
                 aulaGrupo.setCapacidadeMaxima(aulaGrupo.setCapDaAula(input));
 
@@ -249,6 +261,12 @@ public class Gym {
                 //set duracao
                 int duracao = pedirDuracao(input);
                 personalTrain.setDuracao(duracao);
+                // listar socios
+                listaInstrutores();
+                int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
+                Instrutor instrutorEscolhida = instrutores.get(idx);
+
+                personalTrain.setInstrutor(instrutorEscolhida.getNomePessoa());
 
                 //add the group lesson to the list of Group Lessons
                 atividades.add(personalTrain);
@@ -455,13 +473,11 @@ public class Gym {
             else if(socio.getTipoSocio().equals("SOCIO EMPRESARIO")) Emp++;
             else continue;
         }
-
         for (Atividade atividade: atividades) {
             if(atividade.getTipoAtividade().equals("PERSONAL TRAINING")) PT++;
             else if (atividade.getTipoAtividade().equals("AULA DE GRUPO")) AG++;
             else continue;
         }
-
         System.out.println("\n--- RESUMO DE ATIVIDADES ---\n");
         System.out.println("No nosso ginasio existem:\nSocios Individuais: "+ Ind +
                 "\nSocios Empresarios: "+ Emp +
@@ -569,10 +585,14 @@ public class Gym {
             System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
     }
-
+    /**
+     * Displays the total revenue of the gym, grouped by activity category
+     * (group classes and personal training sessions), followed by the overall total.
+     * Prints a message and returns if there are no members registered.
+     */
     private void faturacao(){
-        if (socios.isEmpty()) {
-            System.out.println("--- AINDA NAO TEM SOCIOS ---");
+        if (marcacoes.isEmpty()) {
+            System.out.println("--- AINDA NAO TEM MARCACOES ---");
             return;
         }
         double despesaPT = 0.0;
@@ -591,10 +611,10 @@ public class Gym {
         System.out.printf("Sessões de personal training: %.2f €%n", despesaPT);
         System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
+
     /**
-     * sddd
-     * 
-     * 
+     * Loads the application data from the files.
+     * Instructors are loaded before activities, since each activity depends on an instructor.
      */
     void carregarDados(){
         GestorFicheiros.carregarInstrutores(instrutores);
@@ -602,11 +622,10 @@ public class Gym {
         GestorFicheiros.carregarAtividades(atividades);
         GestorFicheiros.carregarMarcacoes(marcacoes);
     }
+
     /**
-     * 
-     * 
-     * 
-    */
+     * Saves the bookings to the object file, replacing its previous contents.
+     */
     private void guardarDados() { //para por no menu!!
         GestorFicheiros.guardarMarcacoes(marcacoes);
     }
