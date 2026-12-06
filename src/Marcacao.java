@@ -133,6 +133,15 @@ public class Marcacao implements Serializable {
     }
 
     /**
+     * Calcula o custo final da marcação, com o desconto do sócio aplicado.
+     *
+     * @return o custo final em euros
+     */
+    private double precoFinal(){
+        return (atividade.getPreco()-(atividade.getPreco()*((socio.getDesconto())/100)));
+    }
+
+    /**
      *  A String representation of the member's activity booking.
      * <ul>
      *   <li>Complete details of the scheduled activity</li>
@@ -145,6 +154,6 @@ public class Marcacao implements Serializable {
     public String toString(){
         return "A atividade marcada tem este informacao:\n"+atividade.toString()+
                 "E tem o socio com as informcaoes seguintes:\n"+socio.toString()+
-                "\ne o socio vai pagar no final :"+(atividade.getPreco()-(atividade.getPreco()*((socio.getDesconto())/100))+"€.\n");
+                "\ne o socio vai pagar no final :"+ precoFinal() +"€.\n";
     }
 }
