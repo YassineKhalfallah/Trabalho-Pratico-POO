@@ -21,8 +21,8 @@ public class PersonalTraining extends Atividade{
      * @param date date
      * @param duracao duration of an activity in minutes
      */
-    public PersonalTraining(String tipoTraining , double preco , Hora tempo , Data date, int duracao){
-        super(preco , tempo , date, duracao);
+    public PersonalTraining(String tipoTraining , double preco , Hora tempo , Data date, int duracao, String instrutor){
+        super(preco , tempo , date, duracao, instrutor);
         this.tipoTraining = tipoTraining;
     }
 
@@ -64,11 +64,13 @@ public class PersonalTraining extends Atividade{
      * @return info personal training
      */
     public String toString() {
-        return "Sessao de treino marcada para " + getTempo().getHoras() +
-                "h e " + getTempo().getMinutos() +
-                "min\nno dia " + getDate().getDia() + "/" + getDate().getMes() + "/" + getDate().getAno() +
-                "\ndo tipo "+ getTipoTraining()+
-                ", custa "+getPreco()+"€\n";
+        return "Sessao de treino marcada para " + tempo.getHoras() +
+                "h e " + tempo.getMinutos() +
+                "min\nno dia " + date.getDia() + "/" + date.getMes() + "/" + date.getAno() +
+                "\ntem duração de :"+ duracao +" min"+
+                "\ndo tipo "+ tipoTraining+
+                "\nO instrutor é "+ instrutor +
+                ",\ncusta "+ preco +"€\n";
     }
 
     /**

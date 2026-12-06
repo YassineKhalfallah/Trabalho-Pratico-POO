@@ -50,9 +50,11 @@ public class Gym {
         System.out.println("7 - Resumo De Atividades");
         System.out.println("8 - Atividade mais popular");
         System.out.println("9 - Vantagens que tem com o desconto");
+        System.out.println("10 - Faturação");
+        System.out.println("11 - O sócio que mais poupou");
 
         System.out.println("0 - Sai da função menu");
-        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,20);
+        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,11);
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
@@ -63,6 +65,7 @@ public class Gym {
         else if (n == 8) this.maisPopular();
         else if (n == 9) this.valoresSocio();
         else if (n == 10) this.faturacao();
+        else if (n == 11) this.maisPoupado();
         else if(n == 0){
             guardarDados();
             System.out.println("Programa finalizado");
@@ -292,6 +295,18 @@ public class Gym {
                 //set duracao
                 int duracao = pedirDuracao(input);
                 aulaGrupo.setDuracao(duracao);
+                // listar socios
+                int i = 1;
+                System.out.println("Instutores Disponiveis :");
+                for (Instrutor instrutor : instrutores) {
+                    System.out.println(i+")\n"+instrutor.toString()+"\n");
+                    i++;
+                }
+
+                int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
+                Instrutor instrutorEscolhida = instrutores.get(idx);
+
+                aulaGrupo.setInstrutor(instrutorEscolhida.getNomePessoa());
                 // set capacidadeMaxima da aula
                 aulaGrupo.setCapacidadeMaxima(aulaGrupo.setCapDaAula(input));
 
@@ -319,6 +334,18 @@ public class Gym {
                 //set duracao
                 int duracao = pedirDuracao(input);
                 personalTrain.setDuracao(duracao);
+                // listar socios
+                int i = 1;
+                System.out.println("Instutores Disponiveis :");
+                for (Instrutor instrutor : instrutores) {
+                    System.out.println(i+")\n"+instrutor.toString()+"\n");
+                    i++;
+                }
+
+                int idx = lerInteiro(input, "Indique o índice do instrutor desejado: ", 1, instrutores.size()) - 1;
+                Instrutor instrutorEscolhida = instrutores.get(idx);
+
+                personalTrain.setInstrutor(instrutorEscolhida.getNomePessoa());
 
                 //add the group lesson to the list of Group Lessons
                 atividades.add(personalTrain);

@@ -11,11 +11,6 @@ public abstract class Atividade implements Serializable {
     protected double preco;
 
     /**
-     * I'll be using {@code duracao} in other class, I'll need it to be as protected
-     */
-    protected int duracao;
-
-    /**
      * I'll be using {@code hora} in other class, I'll need it to be as protected
      */
     protected Hora tempo;
@@ -24,6 +19,16 @@ public abstract class Atividade implements Serializable {
      * I'll be using {@code data} in other class, I'll need it to be as protected
      */
     protected Data date;
+
+    /**
+     * I'll be using {@code duracao} in other class, I'll need it to be as protected
+     */
+    protected int duracao;
+
+    /**
+     * I'll be using {@code instrutor} in other class, I'll need it to be as protected
+     */
+    protected String instrutor;
 
     /**
      * The constructor of an empty class Atividades
@@ -36,12 +41,14 @@ public abstract class Atividade implements Serializable {
      * @param tempo time
      * @param date date
      * @param duracao duration of an activity in minutes
+     * @param nomeInstrutor the name if the instructor assigned to this activity
      */
-    public Atividade(double preco, Hora tempo, Data date, int duracao){
+    public Atividade(double preco, Hora tempo, Data date, int duracao ,String nomeInstrutor){
         this.preco = preco;
         this.tempo = tempo;
         this.date = date;
         this.duracao = duracao;
+        this.instrutor = nomeInstrutor;
     }
 
     /**
@@ -96,7 +103,7 @@ public abstract class Atividade implements Serializable {
 
     /**
      * Gets you the value of duration of an activity in minutes in this class
-     * @return duracao
+     * @return duration in minutes
      */
     public int getDuracao(){
         return duracao;
@@ -108,6 +115,22 @@ public abstract class Atividade implements Serializable {
      */
     public void setDuracao(int duracao){
         this.duracao = duracao;
+    }
+
+    /**
+     * Gets you the instructor name of a certain activity in this class
+     * @return the instructor name
+     */
+    public String getInstrutor(){
+        return instrutor;
+    }
+
+    /**Once we did set the variable as protected in case of willing to change the value of this parameter
+     * in a class where we have no access to it, use this function {@link setDuracao}
+     * @param instrutor the instructor name
+     */
+    public void setInstrutor(String instrutor){
+        this.instrutor = instrutor;
     }
 
     public abstract String getTipoAtividade();

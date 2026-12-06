@@ -106,12 +106,5 @@ public class Instrutor extends Pessoa{
         }while (!validarGender);
         return gender;
     }
-
-    public Boolean equal (Object obj){
-        if(obj == null || getClass() != obj.getClass()) return false;
-        Instrutor outro = (Instrutor) obj;
-        
-        return java.util.Objects.equals(getNomePessoa(), outro.getNomePessoa()) && java.util.Objects.equals(genero, outro.genero) && java.util.Objects.equals(formacao, outro.formacao);
-    }
 }
 //
