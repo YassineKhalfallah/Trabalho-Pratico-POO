@@ -9,21 +9,21 @@ public class Gym {
     /**
      * I set {@code instrutores} as protected because it will be used in other classes
      */
-    protected ArrayList<Instrutor> instrutores ;
+    private ArrayList<Instrutor> instrutores ;
     /**
      * I set {@code sociosIndividuais} as protected because it will be used in other classes
      */
-    protected ArrayList<Socio> socios;
+    private ArrayList<Socio> socios;
 
     /**
      * I set {@code atividades} as protected because it will be used in other classes
      */
-    protected ArrayList<Atividade> atividades;
+    private ArrayList<Atividade> atividades;
 
     /**
      * I set {@code marcacoes} as protected because it will be used in other classes
      */
-    protected ArrayList<Marcacao> marcacoes;
+    private ArrayList<Marcacao> marcacoes;
 
     /**
      *The constructor of the class Gym, where in it will have lists of every element of the class
@@ -560,7 +560,7 @@ public class Gym {
             double totalPoupado = 0.0;
 
             for (Marcacao m : marcacoes) {
-                if (m.getSocio().getNumeroSocio() == numSocio) {
+                if (m.getSocio().getNumeroSocio() == s.getNumeroSocio()) {
                     totalGasto += m.getCustoFinal();
                     totalPoupado += m.getValorPoupado();
 
@@ -585,7 +585,7 @@ public class Gym {
 
             for (Marcacao M : marcacoes){
                 if (M.getSocio().getNumeroSocio() == s.getNumeroSocio()){
-                    poupado += m.getValorPoupado();
+                    poupado += M.getValorPoupado();
                 }
             }
             if (poupado > maiorPoupanca){
@@ -636,9 +636,25 @@ public class Gym {
             System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
     }
-
-
-    carregar dados
+    /**
+     * 
+     * 
+     * 
+     */
+    void carregarDados(){
+        GestorFicheiros.carregarInstrutores(instrutores);
+        GestorFicheiros.carregarSocios(socios);
+        GestorFicheiros.carregarAtividades(atividades);
+        GestorFicheiros.carregarMarcacoes(marcacoes);
+    }
+    /**
+     * 
+     * 
+     * 
+    */
+    private void guardarDados() { //para por no menu!!
+    GestorFicheiros.guardarMarcacoes(marcacoes);
+    }
 
 }
 
