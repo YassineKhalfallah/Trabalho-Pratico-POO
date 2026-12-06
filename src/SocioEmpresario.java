@@ -5,7 +5,7 @@ public class SocioEmpresario extends Socio{
 
     /** Number of digits of a Portuguese NIF. */
     /** Number of digits of a Portuguese NIF. */
-    public static final int NIF_DIGITOS = 9;
+    public final int NIF_DIGITOS = 9;
 
     /** Discount (in %) given to every company member. */
     public static final double DESCONTO_EMPRESA = 20;
@@ -34,7 +34,7 @@ public class SocioEmpresario extends Socio{
      * @param emailSocio email of member
      */
     public SocioEmpresario(String nomeEmpresa, int nifEmpresa, String nomeSocio, int numeroSocio, String emailSocio) {
-        super(nomeSocio, numeroSocio, emailSocio,DESCONTO_EMPRESA);
+        super(nomeSocio, numeroSocio, emailSocio, DESCONTO_EMPRESA);
         this.nomeEmpresa = nomeEmpresa;
         this.nifEmpresa = nifEmpresa;
     }

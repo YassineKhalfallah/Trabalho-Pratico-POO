@@ -177,7 +177,7 @@ public class Gym {
                     do {
                         socioEmp.setNifEmpresa(lerInteiro(input, "Digite o NIF da sua empresa: "));
                         nifValido = socioEmp.isNIFValido();
-                        if (!nifValido) System.out.println("NIF invalido: deve ter " + SocioEmpresario. NIF_DIGITOS + " digitos");
+                        if (!nifValido) System.out.println("NIF invalido: deve ter " + socioEmp.NIF_DIGITOS + " digitos");
                     } while (!nifValido);
 
                     // set Identification Number
