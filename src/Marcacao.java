@@ -133,6 +133,14 @@ public class Marcacao implements Serializable {
     }
 
     /**
+    * How much did the member save in this appointment thanks to his discount
+    * @return activity price minus final cost
+    */
+    public double getValorPoupado() {
+        return atividade.getPreco() - custoFinal;
+    }
+
+    /**
      * Calcula o custo final da marcação, com o desconto do sócio aplicado.
      *
      * @return o custo final em euros

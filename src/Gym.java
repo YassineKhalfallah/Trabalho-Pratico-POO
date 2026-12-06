@@ -91,7 +91,7 @@ public class Gym {
      * And at the end shows the info in the terminal{@link toString}.
      * @param input Scanner name
      */
-    private void addPessoa(Scanner input){
+    public void addPessoa(Scanner input){
         String tipoSocio, tipoPessoa;
         boolean valid = true;
         while (valid) {
@@ -238,7 +238,7 @@ public class Gym {
     /**
      * Prints all the Instructors in the list, using {@link toString} created in the class of {@code Instrutor}
      */
-    private void listaInstrutores() {
+    public  void listaInstrutores() {
         if (instrutores.isEmpty()) System.out.println("---AINDA NAO TEM INSTRUTORES---");
         else {
             System.out.println("--- Lista de  instrutores ---");
@@ -254,7 +254,7 @@ public class Gym {
      * using {@link toString} created in the specified type of member({@code SociosIndividuais} or {@code SocioEmpresario}).
      * @param input Scanner name
      */
-    private void listarSocios(Scanner input) {
+    public void listarSocios(Scanner input) {
         if (socios.isEmpty()) System.out.println("--- AINDA NAO TEM SOCIOS ---");
         else {
             for (Socio s : socios) System.out.println(s.toString()+"\n");
@@ -267,7 +267,7 @@ public class Gym {
      * <br>The user will be asked to give name, the hours and minutes of the activity and then the date, and finally the maximum capacity of that activity in case of being a group lesson.
      * @param input Scanner name
      */
-    private void addActivity(Scanner input) {
+    public void addActivity(Scanner input) {
         String tipoAtividade;
         boolean valid = true;
         while (valid) {
@@ -337,7 +337,7 @@ public class Gym {
      * using {@link toString} created in the specified type of activity ({@code AulaDeGrupo} or {@code PersonalTraining}).
      * @param input Scanner name
      */
-    private void listarAtividades(Scanner input) {
+    public void listarAtividades(Scanner input) {
         if (atividades.isEmpty()) System.out.println("--- AINDA NAO TEM AULAS DE GRUPO MARCADA ---");
         else {
             for (Atividade atividade : atividades) System.out.println(atividade.toString()+"\n");
@@ -349,7 +349,7 @@ public class Gym {
      * the user will get to see all the activities available and enter the index of activity that he liked most and make his registration.
      * @param input Scanner name
      */
-    private void marcarAtividade(Scanner input) {
+    public void marcarAtividade(Scanner input) {
         int i = 1;
         Marcacao  marcacao = new Marcacao();
         //Pedir o numero de socio
@@ -388,7 +388,7 @@ public class Gym {
      * Depending on having elements in the list wanted or not, the user will get to see the list asked.
      * @param input Scanner name
      */
-    private void listarMarcacoes(Scanner input) {
+    public void listarMarcacoes(Scanner input) {
         if (marcacoes.isEmpty()) System.out.println("Nenhuma Marcacao Grupo Feita");
         else {
             for (Marcacao m : marcacoes) {
@@ -401,7 +401,7 @@ public class Gym {
      * Checks the lists of Group Classes and Personal Training to find and print 
      * the most popular activity based on the total number of bookings or participants.
      */
-    private void maisPopular() {
+    public void maisPopular() {
         System.out.println("--- Atividade mais popular ---");
 
         if (atividades.isEmpty()) {
@@ -539,57 +539,75 @@ public class Gym {
     }
 
     /**
-     * This method asks for the identification number of the member and goes to fetch that member in the list of {@code sociosIndividuais} in case it's an Individual member
-     * otherwise it look at the list of {@code sociosEmpresarios}.<br>In Case of the number not existing in either of theses lists it will send a message.<br>
+     * This method looks at the socios list.<br>In Case the list is empty it will send a message.<br>
      * If found, it aggregates all associated
-     * bookings to compute:
+     * bookings to compute, for all members:
      * <ul>
      *   <li>Total amount spent (sum of discounted final costs)</li>
      *   <li>Total amount saved (difference between base prices and final costs)</li>
      *   <li>Total number of bookings made</li>
      * </ul>
-     * Results are printed in a formatted summary including the member's name and ID.
-     * @param input Scanner name
+     * Results are printed in a formatted summary.
      */
-    public void valoresSocio(Scanner input) {
-        int numSocio = lerInteiro(input, "Indica o seu numero identificador : ");
+    private void valoresSocio() {
 
-        Socio socioEncontrado = null;
-        for (Socio s : socios) {
-            if (s.getNumeroSocio() == numSocio) {
-                socioEncontrado = s;
-                break;
-            }
-        }
-
-        if (socioEncontrado == null) {
-            System.out.println("--- NUMERO DE SOCIO NAO ENCONTRADO ---");
+        if (socios.isEmpty()) {
+            System.out.println("--- AINDA NAO TEM SOCIOS ---");
             return;
         }
 
-        double totalGasto = 0.0;
-        double totalPoupado = 0.0;
-        int contadorMarcacoes = 0;
+        System.out.println("\n=== VALORES POR SÓCIO ===");
+        for (Socio s : socios) {
 
-        for (Marcacao m : marcacoes) {
-            if (m.getSocio().getNumeroSocio() == numSocio) {
-                totalGasto += m.getCustoFinal();
-                totalPoupado += m.getAtividade().getPreco() - m.getCustoFinal();
+            double totalGasto = 0.0;
+            double totalPoupado = 0.0;
 
-                contadorMarcacoes++;
+            for (Marcacao m : marcacoes) {
+                if (m.getSocio().getNumeroSocio() == numSocio) {
+                    totalGasto += m.getCustoFinal();
+                    totalPoupado += m.getValorPoupado();
+
+                }
+            }
+
+            System.out.printf("%s (nº %d) | gasto: %.2f€ | poupado: %.2f€%n", s.getNomePessoa(), s.getNumeroSocio(), totalGasto, totalPoupado);
+        }
+    }
+    /**
+     * Shows the member who saved the most thanks to their discounts.
+     * For every member, it adds up the saved value of all their bookings and keeps the highest total.
+     * If nobody saved anything, a message is shown.
+     * In case of a draw, the first member of the list is shown.
+     */
+    private void maisPoupado(){
+        Socio melhor = null;
+        double maiorPoupanca = 0.0;
+
+        for (Socio s : socios) {
+            double poupado = 0.0;
+
+            for (Marcacao M : marcacoes){
+                if (M.getSocio().getNumeroSocio() == s.getNumeroSocio()){
+                    poupado += m.getValorPoupado();
+                }
+            }
+            if (poupado > maiorPoupanca){
+                maiorPoupanca = poupado;
+                melhor = s;
             }
         }
 
-        System.out.println("\n=== VALORES DO SÓCIO ===");
-        System.out.println("Nome: " + socioEncontrado.getNomePessoa());
-        System.out.println("Número: " + numSocio);
-        System.out.printf("Total de marcações: %d%n", contadorMarcacoes);
-        System.out.printf("Total de gastos: %.2f€%n", totalGasto);
-        System.out.printf("Total poupado: %.2f€%n", totalPoupado);
+        if (melhor == null){
+            System.out.println("Ainda nenhum sócio poupou (sem marcações ou sem descontos aplicados).");
+        }
+        else {
+            System.out.println("Sócio que mais poupou: %s (nº %d) com %.2f€ poupados.%n",melhor.getNomePessoa(), melhor.getNumeroSocio(), maiorPoupanca);
+        }
     }
 
     /**
      * Asks the user for an integer, repeating until a valid value is entered.
+     *
      * @param input Scanner used to read the input
      * @param message text to show to the user
      * @return the integer entered by the user
@@ -607,6 +625,7 @@ public class Gym {
 
     /**
      * Asks the user for an integer between min and max (inclusive), repeating until the value is valid.
+     *
      * @param input Scanner used to read the input
      * @param message text to show to the user
      * @param min smallest accepted value
@@ -642,6 +661,7 @@ public class Gym {
         System.out.printf("Sessões de personal training: %.2f €%n", despesaPT);
         System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
+
 }
 
 
