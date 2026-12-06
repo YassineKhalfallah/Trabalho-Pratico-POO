@@ -61,7 +61,7 @@ public class Gym {
         else if (n == 6) this.listarMarcacoes(input);
         else if (n == 7) this.resumoAtividades();
         else if (n == 8) this.maisPopular();
-        else if (n == 9) this.valoresSocio(input);
+        else if (n == 9) this.valoresSocio();
         else if (n == 10) this.faturacao();
         else if(n == 0){
             System.out.println("Programa finalizado");
@@ -558,7 +558,6 @@ public class Gym {
 
         System.out.println("\n=== VALORES POR SÓCIO ===");
         for (Socio s : socios) {
-
             double totalGasto = 0.0;
             double totalPoupado = 0.0;
 
@@ -569,10 +568,10 @@ public class Gym {
 
                 }
             }
-
             System.out.printf("%s (nº %d) | gasto: %.2f€ | poupado: %.2f€%n", s.getNomePessoa(), s.getNumeroSocio(), totalGasto, totalPoupado);
         }
     }
+
     /**
      * Shows the member who saved the most thanks to their discounts.
      * For every member, it adds up the saved value of all their bookings and keeps the highest total.
@@ -601,7 +600,7 @@ public class Gym {
             System.out.println("Ainda nenhum sócio poupou (sem marcações ou sem descontos aplicados).");
         }
         else {
-            System.out.println("Sócio que mais poupou: %s (nº %d) com %.2f€ poupados.%n",melhor.getNomePessoa(), melhor.getNumeroSocio(), maiorPoupanca);
+            System.out.printf("Sócio que mais poupou: %s (nº %d) com %.2f€ poupados.%n",melhor.getNomePessoa(), melhor.getNumeroSocio(), maiorPoupanca);
         }
     }
 
@@ -657,7 +656,7 @@ public class Gym {
         }
 
         System.out.println("\n=== FATURAÇÃO ===");
-               System.out.printf("Aulas de grupo: %.2f €%n", despesaAG);
+        System.out.printf("Aulas de grupo: %.2f €%n", despesaAG);
         System.out.printf("Sessões de personal training: %.2f €%n", despesaPT);
         System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
