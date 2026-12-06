@@ -28,6 +28,7 @@ public class Instrutor extends Pessoa{
         this.genero = genero;
         this.formacao = formacao;
     }
+
     /**
      * Gets you the instructor gender in this class
      * @return genero
@@ -35,6 +36,7 @@ public class Instrutor extends Pessoa{
     public String getGenero(){
         return genero;
     }
+
     /**
      * Once we did set the variable as private in case of willing to change the value of this parameter
      * in a class where we have no access to it, use this function {@link setGenero(String genero)}
@@ -50,6 +52,7 @@ public class Instrutor extends Pessoa{
     public String[] getFormacao(){
         return formacao;
     }
+
     /**
      * Once we did set the variable as private in case of willing to change the value of this parameter
      * in a class where we have no access to it, use this function {@link setFormacao}
@@ -58,6 +61,24 @@ public class Instrutor extends Pessoa{
     public void setFormacao(String formacao[]){
         this.formacao = formacao;
     }
+    
+    /**
+    * Asks the user for the formations of the instructor.
+    *
+    * @param input Scanner used to read the input
+    * @return array with the formations given by the user
+    */
+    public String[] pedirFormacoes(Scanner input) {
+        final int numFormacoes = 3;
+        System.out.println("Indica " + numFormacoes + " formacoes do instrutor:");
+        String[] lista = new String[numFormacoes];
+        for (int i = 0; i < numFormacoes; i++) {
+            System.out.print("Formacao " + (i + 1) + ": ");
+            lista[i] = input.nextLine();
+        }
+        return lista;
+    }
+
     /**
      * Gets the info about the instructor:
      * <ul>
@@ -75,14 +96,13 @@ public class Instrutor extends Pessoa{
     }
 
     /**
-     * The function makes sure that the gender of the person is not a negative number.
+     * Checks that the gender is one of the accepted values: M, F, MASCULINO, FEMININO or OUTRO.
      * @param genero gender
-     * @return true if the gender was M or F
+     * @return true if the gender is valid
      */
     public boolean isGeneroValido(String genero){
-        if (genero.equals("M") || genero.equals("F") ||  genero.equals("MASCULINO") ||  genero.equals("FEMININO") 
-            || genero.equals("OUTRO")) return true;
-        else return false;
+        return genero.equals("M") || genero.equals("F") ||  genero.equals("MASCULINO") ||  genero.equals("FEMININO") 
+            || genero.equals("OUTRO");
     }
 
     /**
@@ -107,11 +127,4 @@ public class Instrutor extends Pessoa{
         return gender;
     }
 
-    public Boolean equal (Object obj){
-        if(obj == null || getClass() != obj.getClass()) return false;
-        Instrutor outro = (Instrutor) obj;
-        
-        return java.util.Objects.equals(getNomePessoa(), outro.getNomePessoa()) && java.util.Objects.equals(genero, outro.genero) && java.util.Objects.equals(formacao, outro.formacao);
-    }
 }
-//

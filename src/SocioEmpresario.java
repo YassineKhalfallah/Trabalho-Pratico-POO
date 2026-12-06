@@ -1,14 +1,15 @@
+import java.util.Scanner;
+
 /**
  * @see Socio
  */
 public class SocioEmpresario extends Socio{
 
     /** Number of digits of a Portuguese NIF. */
-    /** Number of digits of a Portuguese NIF. */
-    public final int NIF_DIGITOS = 9;
+    private final int nifDigitos = 9;
 
     /** Discount (in %) given to every company member. */
-    public static final double DESCONTO_EMPRESA = 20;
+    private final double descontoEmpresa = 20;
 
     /**
      * I set {@code nomeEmpresa} as private because it's in the last subclass
@@ -21,10 +22,12 @@ public class SocioEmpresario extends Socio{
     private int nifEmpresa;
 
     /**
-     * The constructor of an empty class SocioEmpresario
-     */
-    public SocioEmpresario(){}
-
+     * The constructor of an empty class SocioEmpresario.
+    * Every company member gets the fixed company discount.
+    */
+    public SocioEmpresario() {
+        this.desconto = descontoEmpresa; //o sócio ficaria com 0% em vez de 20%, e as marcações e o "mais poupado" dariam valores errados.
+    }
     /**
      * The constructor of the class SocioEmpresario, where we give the parameters the given values
      * @param nomeEmpresa company name
@@ -34,9 +37,10 @@ public class SocioEmpresario extends Socio{
      * @param emailSocio email of member
      */
     public SocioEmpresario(String nomeEmpresa, int nifEmpresa, String nomeSocio, int numeroSocio, String emailSocio) {
-        super(nomeSocio, numeroSocio, emailSocio, DESCONTO_EMPRESA);
+        super(nomeSocio, numeroSocio, emailSocio, 0);
         this.nomeEmpresa = nomeEmpresa;
         this.nifEmpresa = nifEmpresa;
+        this.desconto = descontoEmpresa;
     }
 
     /**
@@ -45,6 +49,17 @@ public class SocioEmpresario extends Socio{
      */
     public String getNomeEmpresa() {
         return nomeEmpresa;
+    }
+
+    /**
+    * Asks the user for the name of the company.
+    *
+    * @param input Scanner used to read the input
+    * @return the company name
+    */
+    public String pedirNomeEmpresa(Scanner input) {
+        System.out.println("Indica o nome da sua empresa: ");
+        return input.nextLine().trim();
     }
 
     /**
@@ -62,6 +77,30 @@ public class SocioEmpresario extends Socio{
      */
     public int getNifEmpresa() {
         return nifEmpresa;
+    }
+
+    /**
+    * Asks the user for the NIF of the company, repeating until it is a valid integer
+    * that passes {@link #isNIFValido}.
+    *
+    * @param input Scanner used to read the input
+    * @return a valid NIF
+    */
+    public int pedirNif(Scanner input) {
+        int nif = 0;
+        boolean valido = false;
+
+        while (!valido) {
+            System.out.println("Digite o NIF da sua empresa: ");
+            try {
+                nif = Integer.parseInt(input.nextLine().trim());
+                valido = isNIFValido();
+                if (!valido) System.out.println("NIF invalido: deve ter " + nifDigitos + " digitos");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza um numero inteiro--");
+            }
+        }
+        return nif;
     }
 
     /**
@@ -98,10 +137,10 @@ public class SocioEmpresario extends Socio{
 
     /**
      * This function makes sure that the user types exactly 9 digits for the NIF of the company he works for.
-     * @return true in case companies contains
+     * @return true if NIF is valid
      */
     public boolean isNIFValido() {
-        return nifEmpresa > 0 && String.valueOf(nifEmpresa).length() == NIF_DIGITOS;
+        return nifEmpresa > 0 && String.valueOf(nifEmpresa).length() == nifDigitos;
     }
 
 

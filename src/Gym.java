@@ -7,21 +7,21 @@ import java.util.ArrayList;
 public class Gym {
 
     /**
-     * I set {@code instrutores} as protected because it will be used in other classes
+     * Instructors registered in the gym
      */
     private ArrayList<Instrutor> instrutores ;
     /**
-     * I set {@code sociosIndividuais} as protected because it will be used in other classes
+     * Members of the gym
      */
     private ArrayList<Socio> socios;
 
     /**
-     * I set {@code atividades} as protected because it will be used in other classes
+     * Activities available on the gym
      */
     private ArrayList<Atividade> atividades;
 
     /**
-     * I set {@code marcacoes} as protected because it will be used in other classes
+     * Bookings made by the members
      */
     private ArrayList<Marcacao> marcacoes;
 
@@ -96,143 +96,74 @@ public class Gym {
         boolean valid = true;
         while (valid) {
             System.out.println("---Indica se es um Socio ou Instrutor---");
-            tipoPessoa = input.nextLine();
-            tipoPessoa = tipoPessoa.toUpperCase();
+            tipoPessoa = input.nextLine().toUpperCase();
 
             // Socio
-            if (tipoPessoa.equals("SOCIO")) {
-                System.out.println("--Indica se es um Socio Individual ou Empresarial--");
-                tipoSocio = input.nextLine();
-                tipoSocio = tipoSocio.toUpperCase();
+            if (tipoPessoa.equals("INSTRUTOR")) {
+            addInstrutor(input);
+            valid = false;
+        }   else if (tipoPessoa.equals("SOCIO")) {
+            System.out.println("--Indica se es um Socio Individual ou Empresarial--");
+            tipoSocio = input.nextLine().trim().toUpperCase();
 
-                // Socio Individual
-                if (tipoSocio.equals("INDIVIDUAL")) {
-                    SocioIndividual socioInd = new SocioIndividual();
-                    // set name
-                    socioInd.setNomePessoa(socioInd.setNome(input));
-                    // set age
-                    socioInd.setIdadeSocio(socioInd.setIdade(input));
-                    // set Identification Number
-                    boolean validade = true;
-                    int num;
-                    while(validade) {
-                        num = socioInd.gerarNumSocio();
-                        validade = socioInd.doesItExisteInList( num, socios);
-                        socioInd.setNumeroSocio(num);
-                    }
-                    System.out.println("--- Numero de Socio esta dado ---");
-                    // set email
-                    String email = "";
-                    boolean emailValido = false;
-                    while (!emailValido) {
-                        System.out.println("Indica o teu email (apenas contas @gmail.com):");
-                        email = input.nextLine().trim().toLowerCase(); 
-                        if (email.endsWith("@gmail.com") && email.length() > 10) {//verifica se acaba com aquele segmento e tem nº de caracteres apropriado
-                            emailValido = true;
-                        } else {
-                        System.out.println("Apenas são aceites endereços de Gmail(nome@gmail.com).");
-                        }
-                    }
-                    socioInd.setEmailSocio(email);
-                    System.out.println("--- Email esta dado ---");
-                    // set discount
-                    if (socioInd.getIdadeSocio() < socioInd.IDADE_ADULTO) {
-                        socioInd.setDesconto(socioInd.DESCONTO_MENOR);
-                    }
-                    else if (socioInd.getIdadeSocio() >= socioInd.IDADE_SENIOR) {
-                        socioInd.setDesconto(socioInd.DESCONTO_SENIOR);
-                    }
-                    // add the socio individual na list
-                    socios.add(socioInd);
-                    // Going to get you the info about Socio Individual
-                    System.out.println(socioInd);
-                    valid = false;
-
-                }
-                // Socio da Empresa
-                else if (tipoSocio.equals("EMPRESARIO")) {
-                    SocioEmpresario socioEmp = new SocioEmpresario();
-                    // set name
-                    socioEmp.setNomePessoa(socioEmp.setNome(input));
-                    // set email
-                    String email = "";
-                    boolean emailValido = false;
-                    while (!emailValido) {
-                        System.out.println("Indica o teu email (apenas contas @gmail.com):");
-                        email = input.nextLine().trim().toLowerCase();
-                        if (email.endsWith("@gmail.com") && email.length() > 10) {//verifica se acaba com aquele segmento e tem nº de caracteres apropriado
-                            emailValido = true;
-                        } else {
-                        System.out.println("Apenas são aceites endereços de Gmail(nome@gmail.com).");
-                        }
-                    }
-                    socioEmp.setEmailSocio(email);
-                    System.out.println("--- Email esta dado ---");
-                    // set company name
-                    System.out.println("Indica o nome da sua empresa: ");
-                    socioEmp.setNomeEmpresa(input.nextLine());
-                    // set company's NIF
-
-                    boolean nifValido;
-                    do {
-                        socioEmp.setNifEmpresa(lerInteiro(input, "Digite o NIF da sua empresa: "));
-                        nifValido = socioEmp.isNIFValido();
-                        if (!nifValido) System.out.println("NIF invalido: deve ter " + socioEmp.NIF_DIGITOS + " digitos");
-                    } while (!nifValido);
-
-                    // set Identification Number
-                    boolean validade = true;
-                    int num;
-                    while(validade) {
-                        num = socioEmp.gerarNumSocio();
-                        validade = socioEmp.doesItExisteInList(num, socios);
-                        socioEmp.setNumeroSocio(num);
-                    }
-                    System.out.println("--- Numero de Socio esta dado ---");
-                    // atribuir o desconto para socioEmpresario
-                    socioEmp.setDesconto(socioEmp.DESCONTO_EMPRESA);
-                    // add the socio individual na lista
-                    socios.add(socioEmp);
-                    // Going to get you the info about Socio da Empresa
-                    System.out.println(socioEmp);
-                    valid = false;
-                }
-                else valid = tipoErrado(input);
-            }
-
-            // Instrutor
-            else if (tipoPessoa.equals("INSTRUTOR")) {
-                Instrutor instrutor = new Instrutor();
-                // set name
-                instrutor.setNomePessoa(instrutor.setNome(input));
-                // set sex
-                instrutor.setGenero(instrutor.setSex(input));
-                // set formacoes
-                System.out.println("Indica 3 formacoes do instrutor:");
-                String[] formacoes = new String[3]; // create array to hold 3 values
-                for (int i = 0; i < 3; i++) {
-                    System.out.print("Formacao " + (i + 1) + ": ");
-                    formacoes[i] = input.nextLine(); // store each input in the array
-                }
-                instrutor.setFormacao(formacoes);
-                //add the instructor to the list of instructors
-                instrutores.add(instrutor);
-                // Going to get you the info about instructor
-                System.out.println(instrutor);
+            if (tipoSocio.equals("INDIVIDUAL")) {
+                addSocioIndividual(input);
                 valid = false;
-
+            } else if (tipoSocio.equals("EMPRESARIO")) {
+                addSocioEmpresario(input);
+                valid = false;
+            } else {
+                valid = tipoErrado(input);
             }
-            else {
-                System.out.println("---TIPO DE PESSOA ERRADA ---");
-                System.out.println("-- Quer sair de este metodo--");
-                tipoSocio = input.nextLine().toUpperCase();
-                if (tipoSocio.equals("SIM")||tipoSocio.equals("S")) {
-                    valid = false;
-                    System.out.println("--- MARCAÇÃO CANCELADA ---");
-                }
-                else valid = true;
-            }
+        } else {
+            valid = tipoErrado(input);
         }
+        }
+    }
+
+    /**
+    * Asks for the data of an individual member and adds it to the list of members.
+    *
+    * @param input Scanner used to read the input
+    */
+    private void addSocioIndividual(Scanner input) {
+        SocioIndividual socio = new SocioIndividual();
+        socio.setNomePessoa(socio.setNome(input));
+        socio.setIdadeSocio(socio.setIdade(input));   // also sets the discount
+        socio.setEmailSocio(socio.pedirEmail(input));
+        socio.setNumeroSocio(socio.gerarNumSocioUnico(socios));
+        socios.add(socio);
+        System.out.println(socio);
+    }
+
+    /**
+    * Asks for the data of a company member and adds it to the list of members.
+    *
+    * @param input Scanner used to read the input
+    */
+    private void addSocioEmpresario(Scanner input) {
+        SocioEmpresario socio = new SocioEmpresario();   // the constructor already sets the discount
+        socio.setNomePessoa(socio.setNome(input));
+        socio.setEmailSocio(socio.pedirEmail(input));
+        socio.setNomeEmpresa(socio.pedirNomeEmpresa(input));
+        socio.setNifEmpresa(socio.pedirNif(input));
+        socio.setNumeroSocio(socio.gerarNumSocioUnico(socios));
+        socios.add(socio);
+        System.out.println(socio);
+    }
+
+    /**
+    * Asks for the data of an instructor and adds it to the list of instructors.
+    *
+    * @param input Scanner used to read the input
+    */
+    private void addInstrutor(Scanner input) {
+        Instrutor instrutor = new Instrutor();
+        instrutor.setNomePessoa(instrutor.setNome(input));
+        instrutor.setGenero(instrutor.setSex(input));
+        instrutor.setFormacao(instrutor.pedirFormacoes(input));
+        instrutores.add(instrutor);
+        System.out.println(instrutor);
     }
 
     /**

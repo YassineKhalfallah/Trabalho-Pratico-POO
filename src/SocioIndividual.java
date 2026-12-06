@@ -3,28 +3,6 @@ import java.util.Scanner;
  * @see Socio
  */
 public class SocioIndividual extends Socio {
-
-    /** Discount (in %) given to individual members under 18. */
-    public final double DESCONTO_MENOR = 10;
-
-    /** Discount (in %) given to individual members aged 65 or over. */
-    public final double DESCONTO_SENIOR = 15;
-
-    /** Discount (in %) given to individual members aged 18 to 64 (no discount). */
-    public final double DESCONTO_NENHUM = 0;
-
-    /** Age from which a member is no longer considered a minor (members below it get a discount). */
-    public final int IDADE_ADULTO = 18;
-
-    /** Age from which a member is considered a senior (this age and above get a discount). */
-    public final int IDADE_SENIOR = 65;
-
-    /** Minimum age accepted when registering an individual member. */
-    public static final int IDADE_MINIMA = 14;
-
-    /** Maximum age accepted when registering an individual member. */
-    public static final int IDADE_MAXIMA = 130;
-
     /**
      * I set {@code idadeSocio} as private because it's in the last subclass
      */
@@ -44,13 +22,7 @@ public class SocioIndividual extends Socio {
     public SocioIndividual(int idadeSocio,String nomeSocio, int numeroSocio, String emailSocio,double desconto){
         super(nomeSocio, numeroSocio, emailSocio,0);
         this.idadeSocio = idadeSocio;
-        if (idadeSocio < IDADE_ADULTO){
-            this.desconto = DESCONTO_MENOR;
-        }else if (idadeSocio >= IDADE_SENIOR){
-            this.desconto = DESCONTO_SENIOR;
-        }else{
-            this.desconto = DESCONTO_NENHUM;
-        }
+        this.desconto = calcularDesconto(idadeSocio);
     }
     /**
      * Gets you the value of age in this class
@@ -67,6 +39,7 @@ public class SocioIndividual extends Socio {
      */
     public void setIdadeSocio(int idadeSocio) {
         this.idadeSocio = idadeSocio;
+        this.desconto = calcularDesconto(idadeSocio); 
     }
 
     /**
@@ -90,14 +63,34 @@ public class SocioIndividual extends Socio {
                 "\n Despesas: "+getDespesas();
     }
 
+        /**
+    * Works out the discount (in %) that corresponds to an age:
+    * 10% under 18, 15% from 65 onwards, none otherwise.
+    *
+    * @param idade age of the member
+    * @return the discount for that age
+    */
+    private double calcularDesconto(int idade) {
+        final int idadeAdulto = 18;
+        final int idadeSenior = 65;
+        final double descontoMenor = 10;
+        final double descontoSenior = 15;
+
+        if (idade < idadeAdulto) return descontoMenor;
+        if (idade >= idadeSenior) return descontoSenior;
+        return 0;
+    }
+
     /**
-     * Checks that the age is within the accepted range (14 to 130).
-     *
-     * @param idade age of the member
-     * @return true if the age is valid
-     */
+    * Checks that the age is within the accepted range (14 to 130).
+    *
+    * @param idade age of the member
+    * @return true if the age is valid
+    */
     private boolean isIdadeValida(int idade) {
-        return idade >= IDADE_MINIMA && idade <= IDADE_MAXIMA;
+        final int idadeMinima = 14;
+        final int idadeMaxima = 130;
+        return idade >= idadeMinima && idade <= idadeMaxima;
     }
 
     /**
@@ -123,6 +116,9 @@ public class SocioIndividual extends Socio {
         }
         return idade;
     }
+
+
+
 
 
     @Override

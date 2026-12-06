@@ -1,5 +1,6 @@
 import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * @see Pessoa
@@ -25,7 +26,7 @@ public abstract class Socio extends Pessoa {
     /**
      * The constructor of an empty class Socio
      */
-    public Socio(){};
+    public Socio(){}
 
     /**
      * The constructor of the class Socio, where we give the parameters the given values
@@ -87,7 +88,7 @@ public abstract class Socio extends Pessoa {
     /**
      * Once we did set the variable as protected, in case of willing to change the value of this parameter
      * in a class where we have no access to it, use this function {@link setDespesas}
-     * @param despesas discount
+     * @param despesas amount spent by the member
      */
     public void setDespesas(double despesas) {
         this.despesas = despesas;
@@ -144,6 +145,53 @@ public abstract class Socio extends Pessoa {
         }
         return existe;
     }
+    /**
+    * Checks that the email ends with String given and has something behind.
+    *
+    *@param email email to check
+    * @return true if the email is valid
+    */
+    private boolean isEmailValido(String email) {
+        final String dominio = "@gmail.com";
+        return email.endsWith(dominio) && email.length() > dominio.length();
+    }
 
+    /**
+     * Asks the user for an email, repeating until it passes {@link #isEmailValido}.
+     *
+     * @param input Scanner used to read the input
+     * @return a valid email, in lower case
+     */
+    public String pedirEmail(Scanner input) {
+        String email;
+        boolean valido;
+        do {
+            System.out.println("Indica o teu email (apenas contas @gmail.com):");
+            email = input.nextLine().trim().toLowerCase();
+            valido = isEmailValido(email);
+            if (!valido) System.out.println("Apenas são aceites endereços de Gmail(nome@gmail.com).");
+        } while (!valido);
+        return email;
+    }
+
+    /**
+    * Generates a member number that does not exist yet in the given list.
+    *
+    * @param lista list of existing members
+    * @return a unique 6 digit member number
+    */
+    public int gerarNumSocioUnico(ArrayList<Socio> lista) {
+        int numero;
+        do {
+            numero = gerarNumSocio();
+        } while (doesItExisteInList(numero, lista));
+        return numero;
+    }
+
+    /**
+    * Gets the description of the type of member.
+    *
+    * @return the type of member as text
+    */
     public abstract String getTipoSocio();
 }
