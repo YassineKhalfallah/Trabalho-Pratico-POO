@@ -466,7 +466,6 @@ public class Gym {
 
     /**
      * Asks the user for a member number until it belongs to an existing member.
-     *
      * @param input Scanner used to read the input
      * @return the number of an existing member
      */
@@ -480,7 +479,6 @@ public class Gym {
 
     /**
      * Asks the user for the duration of the activity in minutes, until it is a positive integer.
-     *
      * @param input Scanner used to read the input
      * @return the duration in minutes
      */
@@ -621,6 +619,8 @@ public class Gym {
             System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
     }
+
+
 }
 
 

@@ -1,4 +1,6 @@
-public class Marcacao {
+import java.io.Serializable;
+
+public class Marcacao implements Serializable {
     /**
      * I set {@code data} as private to be protected
      */

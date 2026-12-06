@@ -1,8 +1,10 @@
 import java.util.Scanner;
+import java.io.Serializable;
+
 /**
  * This class {@code Hora} represents a specific time.
  */
-public class Hora {
+public class Hora implements Serializable {
     /**
      * I set {@code dia} as private to be protected
      */

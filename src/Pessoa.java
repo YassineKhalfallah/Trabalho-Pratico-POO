@@ -1,5 +1,7 @@
+import java.io.Serializable;
 import  java.util.Scanner;
-public class Pessoa {
+
+public class Pessoa implements Serializable {
     /**
      * Will I'll be using nomePessoa in other class, I'll need it to be as protected
      */

@@ -9,7 +9,19 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class GestorFicheiros {
-
+    /**
+     * Loads the members from the text file socios.txt into the given list.
+     * <p>
+     * Each line must use one of these formats, with the fields separated by ';':
+     * <ul>
+     *     <li>{@code INDIVIDUAL;name;memberNumber;email;age}</li>
+     *     <li>{@code EMPRESARIO;name;memberNumber;email;companyName;companyNif}</li>
+     * </ul>
+     * Blank lines are ignored. Lines that are badly formatted or contain invalid numbers
+     * are reported on the console and skipped. If the file does not exist, the list is left unchanged.
+     *
+     * @param listaSocios list that receives the loaded members
+     */
     public static void carregarSocios(ArrayList<Socio> listaSocios) {
         File S = new File("socios.txt");
         if (!S.exists() || !S.isFile()) {
@@ -107,6 +119,19 @@ public class GestorFicheiros {
         }
     }
 
+    /**
+     * Loads the activities from the text file atividades.txt into the given list.
+     * <p>
+     * Each line must use one of these formats, with the fields separated by ';'
+     * (time as {@code h:mm}, date as {@code d/m/yyyy}, duration in minutes):
+     * <ul>
+     *     <li>{@code PT;time;date;duration;level;price}</li>
+     *     <li>{@code AG;time;date;duration;modality;price;maxCapacity}</li>
+     * </ul>
+     * Blank lines are ignored. If the file does not exist, the list is left unchanged.
+     *
+     * @param listaAtividades list that receives the loaded activities
+     */
     public static void carregarAtividades(ArrayList<Atividade> listaAtividades) {
         File A = new File("atividades.txt");
         if (!A.exists() || !A.isFile()) {
@@ -154,7 +179,7 @@ public class GestorFicheiros {
     }
 
     public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
-        File M = new File("marcacoes.txt");
+        File M = new File("marcacoes.obj");
         if (!M.exists() || !M.isFile()) {
             System.out.println("File marcacoes.obj not found. Starting with an empty list.");
             return;
@@ -166,6 +191,8 @@ public class GestorFicheiros {
             System.out.println("Processo concluído. Total de marcações carregadas: " + lidas.size());
         } catch (IOException e) {
             System.out.println("Erro ao ler o ficheiro de marcações: " + e.getMessage());
+        } catch (ClassNotFoundException e) {
+         System.out.println("Classe não encontrada ao ler marcações: " + e.getMessage());
         }
     }
 

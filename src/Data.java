@@ -1,8 +1,9 @@
 import java.util.Scanner;
+import java.io.Serializable;
 /**
  * This class {@code Data} represents a specific date in the year with day, month and year precision.
  */
-public class Data {
+public class Data implements Serializable{
     /**
      * I set {@code dia} as private to be protected
      */
