@@ -662,7 +662,7 @@ public class Gym {
         System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
     /**
-     * 
+     * sddd
      * 
      * 
      */
@@ -678,7 +678,7 @@ public class Gym {
      * 
     */
     private void guardarDados() { //para por no menu!!
-    GestorFicheiros.guardarMarcacoes(marcacoes);
+        GestorFicheiros.guardarMarcacoes(marcacoes);
     }
 
 }
