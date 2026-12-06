@@ -537,17 +537,14 @@ public class Gym {
     }
 
     /**
-     * This method asks for the identification number of the member and goes to fetch that member in the list of {@code sociosIndividuais} in case it's an Individual member
-     * otherwise it look at the list of {@code sociosEmpresarios}.<br>In Case of the number not existing in either of theses lists it will send a message.<br>
+     * This method looks at the socios list.<br>In Case the list is empty it will send a message.<br>
      * If found, it aggregates all associated
-     * bookings to compute:
+     * bookings to compute, for all members:
      * <ul>
      *   <li>Total amount spent (sum of discounted final costs)</li>
      *   <li>Total amount saved (difference between base prices and final costs)</li>
-     *   <li>Total number of bookings made</li>
      * </ul>
-     * Results are printed in a formatted summary including the member's name and ID.
-     * @param input Scanner name
+     * Results are printed in a formatted summary.
      */
     public void valoresSocio() {
 
