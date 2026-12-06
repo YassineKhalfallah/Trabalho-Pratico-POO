@@ -20,6 +20,7 @@ public class PersonalTraining extends Atividade{
      * @param tipoTraining Training type
      * @param date date
      * @param duracao duration of an activity in minutes
+     * @param instrutor name of instructor
      */
     public PersonalTraining(String tipoTraining , double preco , Hora tempo , Data date, int duracao, String instrutor){
         super(preco , tempo , date, duracao, instrutor);

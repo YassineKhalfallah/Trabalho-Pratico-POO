@@ -232,13 +232,20 @@ public class GestorFicheiros {
         return null;
     }
 
-    /** Finds the activity in the list that is the same as the given one, or returns null. */
-    private static Atividade procurarAtividade(ArrayList<Atividade> lista, Atividade modelo) {
+    /**
+     * Finds the activity in the list that is the same as the given one.
+     * Used when loading bookings, so each booking points to the activity
+     * already in the gym's list instead of a separate copy.
+     * @param lista list of activities to search
+     * @param modelo activity to look for
+     * @return the matching activity from the list, or null if none matches
+     */    private static Atividade procurarAtividade(ArrayList<Atividade> lista, Atividade modelo) {
         for (Atividade a : lista) {
             if (a == modelo || a.mesmaAtividade(modelo)) return a;
         }
         return null;
     }
+
     /**
      * Saves all bookings to the object file marcacoes.obj, replacing its previous content.
      * @param listaMarcacoes list of bookings to save
