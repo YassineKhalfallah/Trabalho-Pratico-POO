@@ -1,8 +1,10 @@
+import java.io.Serializable;
+
 /**
  * @see Hora
  * @see Data
  */
-public abstract class Atividade {
+public abstract class Atividade implements Serializable {
     /**
      * I'll be using {@code preco} in other class, I'll need it to be as protected
      */
