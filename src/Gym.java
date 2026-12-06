@@ -546,7 +546,7 @@ public class Gym {
      * </ul>
      * Results are printed in a formatted summary.
      */
-    public void valoresSocio() {
+    private void valoresSocio() {
 
         if (socios.isEmpty()) {
             System.out.println("--- AINDA NAO TEM SOCIOS ---");
@@ -570,6 +570,39 @@ public class Gym {
             System.out.printf("%s (nº %d) | gasto: %.2f€ | poupado: %.2f€%n", s.getNomePessoa(), s.getNumeroSocio(), totalGasto, totalPoupado);
         }
     }
+    /**
+     * Shows the member who saved the most thanks to their discounts.
+     * For every member, it adds up the saved value of all their bookings and keeps the highest total.
+     * If nobody saved anything, a message is shown.
+     * In case of a draw, the first member of the list is shown.
+     */
+    private void maisPoupado(){
+        Socio melhor = null;
+        double maiorPoupanca = 0.0;
+
+        for (Socio s : socios) {
+            double poupado = 0.0;
+
+            for (Marcacao M : marcacoes){
+                if (M.getSocio().getNumeroSocio() == s.getNumeroSocio()){
+                    poupado += m.getValorPoupado();
+                }
+            }
+            if (poupado > maiorPoupanca){
+                maiorPoupanca = poupado;
+                melhor = s;
+            }
+        }
+
+        if (melhor == null){
+            System.out.println("Ainda nenhum sócio poupou (sem marcações ou sem descontos aplicados).");            
+        }
+        else {
+            System.out.println("Sócio que mais poupou: %s (nº %d) com %.2f€ poupados.%n",melhor.getNomePessoa(), melhor.getNumeroSocio(), maiorPoupanca);
+        }
+    }
+
+
     /**
      * Asks the user for an integer, repeating until a valid value is entered.
      *
@@ -604,6 +637,8 @@ public class Gym {
         }
     }
 
+
+    carregar dados
 
 }
 
