@@ -201,6 +201,15 @@ public class AulaDeGrupo extends Atividade{
     }
 
     @Override
+    public boolean temVaga() {
+        return numeroDePessoasNaAtividade < capacidadeMaxima;
+    }
+    @Override
+    public void adicionarParticipante() {
+        numeroDePessoasNaAtividade++;
+    }
+    
+    @Override
     public String getTipoAtividade() {
         return "AULA DE GRUPO";
     }

@@ -146,7 +146,8 @@ public abstract class Atividade implements Serializable {
                 && getInstrutor().equals(outra.getInstrutor())
                 && getPreco() == outra.getPreco();
     }
-
+    public abstract boolean temVaga();
+    public abstract void adicionarParticipante();
     public abstract String getTipoAtividade();
     public abstract String getResumoCurto();
 }

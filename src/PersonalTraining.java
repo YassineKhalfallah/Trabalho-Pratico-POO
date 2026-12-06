@@ -110,6 +110,11 @@ public class PersonalTraining extends Atividade{
         }while (!validarSessao);
         return sessao;
     }
+
+    @Override
+    public boolean temVaga() { return true; }
+    @Override
+    public void adicionarParticipante() { }
     @Override
     public String getTipoAtividade() {
         return "PERSONAL TRAINING";

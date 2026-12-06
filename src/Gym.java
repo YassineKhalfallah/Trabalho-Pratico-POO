@@ -299,16 +299,21 @@ public class Gym {
      * @param input Scanner name
      */
     public void marcarAtividade(Scanner input) {
-        int i = 1;
-        Marcacao  marcacao = new Marcacao();
-        //Pedir o numero de socio
+        if (atividades.isEmpty()) {
+            System.out.println("--- Ainda nao tem atividades para conseguir marcar ---");
+            return;
+        }
+
         int numIDInd = pedirIdNum(input);
         Socio socio = infoSocio(numIDInd);
-        if (atividades.isEmpty()) {
-            System.out.println("--- Ainda nao tem atividades para conseguir marcadar ---");
+        if (socio == null) {
+            System.out.println("Socio nao encontrado.");
+            return;
         }
+
         // listar atividades
         System.out.println("Atividades disponiveis :");
+        int i = 0;
         for (Atividade atividade : atividades) {
             System.out.println(i+")\n"+atividade.toString()+"\n");
             i++;
@@ -316,19 +321,24 @@ public class Gym {
 
         int idx = lerInteiro(input, "Indique o índice da atividade desejada: ", 1, atividades.size()) - 1;
         Atividade atividadeEscolhida = atividades.get(idx);
-
-        //adicionar o dinheira nas despesas do socio
-        socio.setDespesas(socio.getDespesas() + (atividadeEscolhida.getPreco()-(atividadeEscolhida.getPreco()*(socio.getDesconto()/100))));
-        //atribuir informacoes
-        marcacao.setAtividade(atividadeEscolhida);
-        marcacao.setSocio(socio);
-        //inserir o valor final
-        marcacao.setCustoFinal(atividadeEscolhida.getPreco()-(atividadeEscolhida.getPreco()*((socio.getDesconto())/100)));
-        //indicar que ha mais uma pessoa na atividade escolhida
-        if (atividadeEscolhida.getTipoAtividade().equals("AULA DE GRUPO")) {
-            ((AulaDeGrupo)atividadeEscolhida).setNumeroDePessoasNaAtividade(((AulaDeGrupo)atividadeEscolhida).getNumeroDePessoasNaAtividade() + 1);
+        if (!atividadeEscolhida.temVaga()) {
+            System.out.println("Aula cheia.");
+            return;
         }
+        //indicar que ha mais uma pessoa na atividade escolhida
+        atividadeEscolhida.adicionarParticipante();
+        double custo = atividadeEscolhida.getPreco() * (1 - socio.getDesconto() / 100.0);
+        socio.setDespesas(socio.getDespesas() + custo);
+
+        Marcacao marcacao = new Marcacao();
+        marcacao.setSocio(socio);
+        marcacao.setAtividade(atividadeEscolhida);
+        marcacao.setData(atividadeEscolhida.getDate());
+        marcacao.setHora(atividadeEscolhida.getTempo());
+        marcacao.setCustoFinal(custo);
+
         marcacoes.add(marcacao);
+        System.out.println("--- Maracação feita com sucesso!");
     }
 
     /**
