@@ -239,7 +239,10 @@ public class GestorFicheiros {
         }
         return null;
     }
-
+    /**
+     * Saves all bookings to the object file marcacoes.obj, replacing its previous content.
+     * @param listaMarcacoes list of bookings to save
+     */
     public static void guardarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("marcacoes.obj"))) {
             oos.writeObject(listaMarcacoes);

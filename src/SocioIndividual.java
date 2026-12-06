@@ -117,10 +117,10 @@ public class SocioIndividual extends Socio {
         return idade;
     }
 
-
-
-
-
+    /**
+     * Returns the type of this member.
+     * @return the member type as text
+     */
     @Override
     public String getTipoSocio(){
         return "SOCIO INDIVIDUAL";

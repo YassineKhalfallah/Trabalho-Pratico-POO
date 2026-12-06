@@ -143,7 +143,10 @@ public class SocioEmpresario extends Socio{
         return nifEmpresa > 0 && String.valueOf(nifEmpresa).length() == nifDigitos;
     }
 
-
+    /**
+     * Returns the type of this member.
+     * @return the member type as text
+     */
     @Override
     public String getTipoSocio(){
         return "SOCIO EMPRESARIO";

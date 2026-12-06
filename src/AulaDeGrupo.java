@@ -200,20 +200,37 @@ public class AulaDeGrupo extends Atividade{
         return capacidade;
     }
 
+    /**
+     * Checks whether this group class still has a free spot,
+     * comparing the current number of people with the maximum capacity.
+     * @return true if numeroDePessoasNaAtividade is below capacidadeMaxima, false if the class is full
+     */
     @Override
     public boolean temVaga() {
         return numeroDePessoasNaAtividade < capacidadeMaxima;
     }
+
+    /**
+     * Adds one person to this group class by increasing numeroDePessoasNaAtividade by 1.
+     */
     @Override
     public void adicionarParticipante() {
         numeroDePessoasNaAtividade++;
     }
-    
+
+    /**
+     * Returns the type of this activity.
+     * @return the activity type as text
+     */
     @Override
     public String getTipoAtividade() {
         return "AULA DE GRUPO";
     }
 
+    /**
+     * Returns the type of this activity.
+     * @return the activity type as text
+     */
     @Override
     public String getResumoCurto() {
         return String.format("AG %s | %.2f€",

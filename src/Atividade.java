@@ -146,8 +146,29 @@ public abstract class Atividade implements Serializable {
                 && getInstrutor().equals(outra.getInstrutor())
                 && getPreco() == outra.getPreco();
     }
+
+    /**
+     * Checks whether this activity still has a free spot for one more booking.
+     * Each subclass decides how capacity is handled.
+     * @return true if a member can still book it, false if it is full
+     */
     public abstract boolean temVaga();
+
+    /**
+     * Registers one more participant in this activity.
+     * Each subclass decides whether and how participants are counted.
+     */
     public abstract void adicionarParticipante();
+
+    /**
+     * Returns the type of this activity, defined by each subclass.
+     * @return the activity type as text
+     */
     public abstract String getTipoAtividade();
+
+    /**
+     * Returns a one-line summary of this activity, defined by each subclass.
+     * @return short summary of the activity
+     */
     public abstract String getResumoCurto();
 }

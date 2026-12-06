@@ -111,15 +111,32 @@ public class PersonalTraining extends Atividade{
         return sessao;
     }
 
+    /**
+     * A personal training session has no capacity limit, so it always has a free spot.
+     * @return always true
+     */
     @Override
     public boolean temVaga() { return true; }
+
+    /**
+     * Does nothing, because a personal training session does not count participants.
+     */
     @Override
     public void adicionarParticipante() { }
+
+    /**
+     * Returns the type of this activity.
+     * @return the activity type as text
+     */
     @Override
     public String getTipoAtividade() {
         return "PERSONAL TRAINING";
     }
 
+    /**
+     * Returns a one-line summary of this activity with its type and price.
+     * @return short summary of the activity
+     */
     @Override
     public String getResumoCurto() {
         return String.format("PT %s | %.2f€",
