@@ -5,19 +5,19 @@ import java.util.Scanner;
 public class SocioIndividual extends Socio {
 
     /** Discount (in %) given to individual members under 18. */
-    public static final double DESCONTO_MENOR = 10;
+    public final double DESCONTO_MENOR = 10;
 
     /** Discount (in %) given to individual members aged 65 or over. */
-    public static final double DESCONTO_SENIOR = 15;
+    public final double DESCONTO_SENIOR = 15;
 
     /** Discount (in %) given to individual members aged 18 to 64 (no discount). */
-    public static final double DESCONTO_NENHUM = 0;
+    public final double DESCONTO_NENHUM = 0;
 
     /** Age from which a member is no longer considered a minor (members below it get a discount). */
-    public static final int IDADE_ADULTO = 18;
+    public final int IDADE_ADULTO = 18;
 
     /** Age from which a member is considered a senior (this age and above get a discount). */
-    public static final int IDADE_SENIOR = 65;
+    public final int IDADE_SENIOR = 65;
 
     /** Minimum age accepted when registering an individual member. */
     public static final int IDADE_MINIMA = 14;

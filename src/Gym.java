@@ -50,8 +50,9 @@ public class Gym {
         System.out.println("7 - Resumo De Atividades");
         System.out.println("8 - Atividade mais popular");
         System.out.println("9 - Vantagens que tem com o desconto");
+
         System.out.println("0 - Sai da função menu");
-        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,9);
+        int n = lerInteiro(input, "\nDigite o indice para o metodo que quer aplicar :",0,20);
         if(n == 1) this.addPessoa(input);
         else if(n == 2) this.addActivity(input);
         else if (n == 3) this.listarSocios(input);
@@ -61,6 +62,7 @@ public class Gym {
         else if (n == 7) this.resumoAtividades();
         else if (n == 8) this.maisPopular();
         else if (n == 9) this.valoresSocio(input);
+        else if (n == 10) this.faturacao();
         else if(n == 0){
             System.out.println("Programa finalizado");
             input.close();
@@ -175,7 +177,7 @@ public class Gym {
                     do {
                         socioEmp.setNifEmpresa(lerInteiro(input, "Digite o NIF da sua empresa: "));
                         nifValido = socioEmp.isNIFValido();
-                        if (!nifValido) System.out.println("NIF invalido: deve ter " + SocioEmpresario. NIF_DIGITOS + " digitos");
+                        if (!nifValido) System.out.println("NIF invalido: deve ter " + socioEmp.NIF_DIGITOS + " digitos");
                     } while (!nifValido);
 
                     // set Identification Number
@@ -515,7 +517,7 @@ public class Gym {
      * This function is mainly used to get a hole idea and view about number of merber of the two kinds({@link SocioIndividual}&amp;{@link SocioEmpresario}).<br>
      * And also and idea of the numbers of all the activities of the two kind ({@link AulaDeGrupo} &amp; {@link PersonalTraining}).
      */
-    public void resumoAtividades(){
+    private void resumoAtividades(){
         int Ind=0,Emp=0,AG=0,PT=0;
         for  (Socio socio: socios) {
             if(socio.getTipoSocio().equals("SOCIO INDIVIDUAL")) Ind++;
@@ -543,6 +545,7 @@ public class Gym {
      * <ul>
      *   <li>Total amount spent (sum of discounted final costs)</li>
      *   <li>Total amount saved (difference between base prices and final costs)</li>
+     *   <li>Total number of bookings made</li>
      * </ul>
      * Results are printed in a formatted summary.
      */
@@ -566,7 +569,7 @@ public class Gym {
 
                 }
             }
-           
+
             System.out.printf("%s (nº %d) | gasto: %.2f€ | poupado: %.2f€%n", s.getNomePessoa(), s.getNumeroSocio(), totalGasto, totalPoupado);
         }
     }
@@ -595,13 +598,12 @@ public class Gym {
         }
 
         if (melhor == null){
-            System.out.println("Ainda nenhum sócio poupou (sem marcações ou sem descontos aplicados).");            
+            System.out.println("Ainda nenhum sócio poupou (sem marcações ou sem descontos aplicados).");
         }
         else {
             System.out.println("Sócio que mais poupou: %s (nº %d) com %.2f€ poupados.%n",melhor.getNomePessoa(), melhor.getNumeroSocio(), maiorPoupanca);
         }
     }
-
 
     /**
      * Asks the user for an integer, repeating until a valid value is entered.
@@ -620,6 +622,7 @@ public class Gym {
             }
         }
     }
+
     /**
      * Asks the user for an integer between min and max (inclusive), repeating until the value is valid.
      *
@@ -635,6 +638,28 @@ public class Gym {
             if (n >= min && n <= max) return n;
             System.out.println("--- Valor fora do intervalo (" + min + " a " + max + ") ---");
         }
+    }
+
+    private void faturacao(){
+        if (socios.isEmpty()) {
+            System.out.println("--- AINDA NAO TEM SOCIOS ---");
+            return;
+        }
+        double despesaPT = 0.0;
+        double despesaAG = 0.0;
+        for (Marcacao m : marcacoes) {
+            if (m.getAtividade().getTipoAtividade().equals("PERSONAL TRAINING")){
+                despesaPT += m.getCustoFinal();
+            }
+            else if(m.getAtividade().getTipoAtividade().equals("AULA DE GRUPO")){
+                despesaAG += m.getCustoFinal();
+            }
+        }
+
+        System.out.println("\n=== FATURAÇÃO ===");
+               System.out.printf("Aulas de grupo: %.2f €%n", despesaAG);
+        System.out.printf("Sessões de personal training: %.2f €%n", despesaPT);
+        System.out.printf("Total faturado (despesaAG + despesaPT): %.2f €%n", despesaAG + despesaPT);
     }
     /**
      * 
