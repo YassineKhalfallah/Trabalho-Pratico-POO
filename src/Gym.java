@@ -549,43 +549,30 @@ public class Gym {
      * Results are printed in a formatted summary including the member's name and ID.
      * @param input Scanner name
      */
-    public void valoresSocio(Scanner input) {
-        int numSocio = lerInteiro(input, "Indica o seu numero identificador : ");
+    public void valoresSocio() {
 
-        Socio socioEncontrado = null;
-        for (Socio s : socios) {
-            if (s.getNumeroSocio() == numSocio) {
-                socioEncontrado = s;
-                break;
-            }
-        }
-
-        if (socioEncontrado == null) {
-            System.out.println("--- NUMERO DE SOCIO NAO ENCONTRADO ---");
+        if (socios.isEmpty()) {
+            System.out.println("--- AINDA NAO TEM SOCIOS ---");
             return;
         }
 
-        double totalGasto = 0.0;
-        double totalPoupado = 0.0;
-        int contadorMarcacoes = 0;
+        System.out.println("\n=== VALORES POR SÓCIO ===");
+        for (Socio s : socios) {
 
-        for (Marcacao m : marcacoes) {
-            if (m.getSocio().getNumeroSocio() == numSocio) {
-                totalGasto += m.getCustoFinal();
-                totalPoupado += m.getAtividade().getPreco() - m.getCustoFinal();
+            double totalGasto = 0.0;
+            double totalPoupado = 0.0;
 
-                contadorMarcacoes++;
+            for (Marcacao m : marcacoes) {
+                if (m.getSocio().getNumeroSocio() == numSocio) {
+                    totalGasto += m.getCustoFinal();
+                    totalPoupado += m.getValorPoupado();
+
+                }
             }
+           
+            System.out.printf("%s (nº %d) | gasto: %.2f€ | poupado: %.2f€%n", s.getNomePessoa(), s.getNumeroSocio(), totalGasto, totalPoupado);
         }
-
-        System.out.println("\n=== VALORES DO SÓCIO ===");
-        System.out.println("Nome: " + socioEncontrado.getNomePessoa());
-        System.out.println("Número: " + numSocio);
-        System.out.printf("Total de marcações: %d%n", contadorMarcacoes);
-        System.out.printf("Total de gastos: %.2f€%n", totalGasto);
-        System.out.printf("Total poupado: %.2f€%n", totalPoupado);
     }
-
     /**
      * Asks the user for an integer, repeating until a valid value is entered.
      *

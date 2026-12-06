@@ -133,6 +133,14 @@ public class Marcacao implements Serializable {
     }
 
     /**
+    * How much did the member save in this appointment thanks to his discount
+    * @return activity price minus final cost
+    */
+    public double getValorPoupado() {
+        return atividade.getPreco() - custoFinal;
+    }
+
+    /**
      *  A String representation of the member's activity booking.
      * <ul>
      *   <li>Complete details of the scheduled activity</li>
