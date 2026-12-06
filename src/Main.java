@@ -16,54 +16,8 @@ public class Main {
         GestorFicheiros.carregarSocios(gym.socios);
 
         //Adicionar atividades
-        //1)
-        Hora tmp1 = new Hora(12,00);
-        Data dat1 = new Data(12,12,2034);
-        PersonalTraining Pt1 = new PersonalTraining("Iniciacao", 18.0,tmp1,dat1);
-        System.out.println(Pt1);
-        gym.atividades.add(Pt1);
-        //2)
-        Hora tmp2 = new Hora(13,30);
-        Data dat2 = new Data(10,6,2026);
-        PersonalTraining Pt2 = new PersonalTraining("Intermedio", 22.0,tmp2,dat2);
-        System.out.println(Pt2);
-        gym.atividades.add(Pt2);
-        //3)
-        Hora tmp3 = new Hora(14,50);
-        Data dat3 = new Data(16,1,2028);
-        PersonalTraining Pt3 = new PersonalTraining("Avancado", 28.0,tmp3,dat3);
-        System.out.println(Pt3);
-        gym.atividades.add(Pt3);
-        //4)
-        Hora tmp4 = new Hora(1,00);
-        Data dat4 = new Data(29,2,2030);
-        AulaDeGrupo AG4 = new AulaDeGrupo("CrossFit",dat4,12,tmp4,6);
-        System.out.println(AG4);
-        gym.atividades.add(AG4);
-        //5)
-        Hora tmp5 = new Hora(8,55);
-        Data dat5 = new Data(30,9,2027);
-        AulaDeGrupo AG5 = new AulaDeGrupo("Zumba",dat5,8.5,tmp5,15);
-        System.out.println(AG5);
-        gym.atividades.add(AG5);
-        //6)
-        Hora tmp6 = new Hora(4,00);
-        Data dat6 = new Data(10,4,2031);
-        AulaDeGrupo AG6 = new AulaDeGrupo("Spinning",dat6,9,tmp6,12);
-        System.out.println(AG6);
-        gym.atividades.add(AG6);
-        //7)
-        Hora tmp7 = new Hora(23,00);
-        Data dat7 = new Data(12,12,2034);
-        AulaDeGrupo AG7 = new AulaDeGrupo("Spinning",dat7,9,tmp7,8);
-        System.out.println(AG7);
-        gym.atividades.add(AG7);
-        //8)
-        Hora tmp8 = new Hora(7,30);
-        Data dat8 = new Data(25,10,2026);
-        AulaDeGrupo AG8 = new AulaDeGrupo("Yoga",dat8,8,tmp8,10);
-        System.out.println(AG8);
-        gym.atividades.add(AG8);
+        GestorFicheiros.carregarAtividades(gym.atividades);
+
         /*
         //marcacoes
         //1)

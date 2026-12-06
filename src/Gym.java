@@ -274,7 +274,7 @@ public class Gym {
 
             tipoAtividade = input.nextLine();
             tipoAtividade = tipoAtividade.toUpperCase();
-            if(tipoAtividade.equals("AULAS DE GRUPO")){
+            if(tipoAtividade.equals("AULAS DE GRUPO") || tipoAtividade.equals("AG")){
                 AulaDeGrupo aulaGrupo = new AulaDeGrupo();
 
                 // set tipo de aula
@@ -296,7 +296,7 @@ public class Gym {
                 System.out.println(aulaGrupo.toString());
                 valid = false;
             }
-            else if(tipoAtividade.equals("PERSONAL TRAINING")){
+            else if(tipoAtividade.equals("PERSONAL TRAINING") || tipoAtividade.equals("PT")){
                 PersonalTraining personalTrain = new PersonalTraining();
 
                 // set tipo de aula
@@ -480,7 +480,7 @@ public class Gym {
      * This function will tell the user that his input for the type of member was wrong and asks him if he is  willing to get out of the function.
      * If user types SIM or S user get out from the method.
      * @param input Scanner name
-     * @return trerue if user willing to continue
+     * @return true if user willing to continue
      */
     private boolean tipoErrado(Scanner input) {
         boolean soc = true;

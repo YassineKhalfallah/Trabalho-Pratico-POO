@@ -120,29 +120,32 @@ public class Data {
     }
 
     /**
-     * Asks the user to give the date of the activity, However it will get checked at the function {@link isDataValida},
-     * if after the verification the date of the activity is valid, you will get it at the return, otherwise it will keep asking you again.
+     * Asks the user for the date of the activity, repeating until the year, month and day
+     * are valid integers and form a real date according to {@link isDataValida}.
      *
-     * @param input scanner name
-     * @return String data
-     *
+     * @param input Scanner used to read the input
+     * @return a Data with a valid date
      */
     public Data setDataDaAtividade(Scanner input) {
-        boolean validarDate;
         Data date = new Data();
-        int i = 0;
-        do {
-            if (i == 0) System.out.println("Digite a data na qual quer marcar atividade: ");
-            else System.out.println("--DATA INVALIDA--\nDigite a data na qual quer marcar atividade: ");
-            System.out.print("Digite ano: ");
-            date.setAno(Integer.parseInt(input.nextLine()));
-            System.out.print("Digite mes: ");
-            date.setMes(Integer.parseInt(input.nextLine()));
-            System.out.print("Digite dia: ");
-            date.setDia(Integer.parseInt(input.nextLine()));
-            validarDate = date.isDataValida(date);
-            i++;
-        } while (!validarDate);
+        boolean valid = false;
+
+        while (!valid) {
+            System.out.println("Digite a data na qual quer marcar atividade: ");
+            try {
+                System.out.print("Digite ano: ");
+                date.setAno(Integer.parseInt(input.nextLine().trim()));
+                System.out.print("Digite mes: ");
+                date.setMes(Integer.parseInt(input.nextLine().trim()));
+                System.out.print("Digite dia: ");
+                date.setDia(Integer.parseInt(input.nextLine().trim()));
+
+                valid = date.isDataValida(date);
+                if (!valid) System.out.println("--DATA INVALIDA--");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza apenas numeros inteiros--");
+            }
+        }
         return date;
     }
 }

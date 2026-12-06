@@ -169,27 +169,31 @@ public class AulaDeGrupo extends Atividade{
      * @return true maximum capacity of the lesson is positive
      */
     public boolean isCapacidadeValida(int capacidade){
-        if (capacidade<0)return false;
+        if (capacidade < 0)return false;
         return true;
     }
 
     /**
-     * Asks the user to give maximum capacity of the lesson, However it will get checked at the function {@link isCapacidadeValida},
-     * if after the verification the maximum capacity is valid, you will get it at the return, otherwise it will keep asking you again.
-     * @return maximum capacity value
-     * @param input Scanner name
+     * Asks the user for the maximum capacity of the lesson, repeating until the value
+     * is a valid integer and passes {@link #isCapacidadeValida}.
+     *
+     * @param input Scanner used to read the input
+     * @return the maximum capacity of the lesson
      */
-    public int setCapDaAula(Scanner input){
-        boolean validarCap = true;
-        int capacidade;
-        int i = 0;
-        do {
-            if (i==0) System.out.println("Digite a capacidade maxima da aula: ");
-            else System.out.println("--CAPACIDADE INVALIDO--\nDigite a capacidade maxima da aula: ");
-            capacidade = Integer.parseInt(input.nextLine());
-            validarCap = isCapacidadeValida(capacidade);
-            i++;
-        }while (!validarCap);
+    public int setCapDaAula(Scanner input) {
+        int capacidade = 0;
+        boolean valido = false;
+
+        while (!valido) {
+            System.out.println("Digite a capacidade maxima da aula: ");
+            try {
+                capacidade = Integer.parseInt(input.nextLine().trim());
+                valido = isCapacidadeValida(capacidade);
+                if (!valido) System.out.println("--CAPACIDADE INVALIDA--");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza um numero inteiro--");
+            }
+        }
         return capacidade;
     }
 

@@ -68,7 +68,7 @@ public class Hora {
      * @return true if the hour is valid
      */
     public boolean isHoraValida(int horas){
-        if (horas < 0 || horas > 24)return false;
+        if (horas < 0 || horas > 23)return false;
         return true;
     }
     /**
@@ -82,32 +82,43 @@ public class Hora {
     }
 
     /**
-     * Asks the user to give the hour and minutes of the activity, However these two infos will get checked at the functions {@link isHoraValida} &amp; {@link isMinutoValida}
-     * if after the verification the hours and the minutes of the activity are valid, you will get it at the return, otherwise it will keep asking you again.
-     * @return Hour tempo
-     * @param input Scanner name
-     * */
-    public Hora setHoraDaAtividade(Scanner input){
-        boolean validarHora , validarMin ;
+     * Asks the user for the hour and minutes of the activity, repeating each question
+     * until the value is a valid integer and passes {@link isHoraValida} / {@link isMinutoValida}.
+     *
+     * @param input Scanner used to read the input
+     * @return a Hora with the valid hour and minutes
+     */
+    public Hora setHoraDaAtividade(Scanner input) {
         Hora tempo = new Hora();
-        int hora , min;
-        int i = 0;
-        do {
-            if (i==0) System.out.println("Digite a hora que quer marcar: ");
-            else System.out.println("--HORA INVALIDA--\nDigite a hora que quer marcar: ");
-            hora = Integer.parseInt(input.nextLine());
-            validarHora = tempo.isHoraValida(hora);
-            i++;
-        }while (!validarHora);
+        int hora = 0;
+        int min = 0;
+        boolean valido = false;
+
+        // hour
+        while (!valido) {
+            System.out.println("Digite a hora que quer marcar: ");
+            try {
+                hora = Integer.parseInt(input.nextLine().trim());
+                valido = tempo.isHoraValida(hora);
+                if (!valido) System.out.println("--HORA INVALIDA--");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza um numero inteiro--");
+            }
+        }
         tempo.setHoras(hora);
-        i = 0;
-        do {
-            if (i==0) System.out.println("Digite em que minutos quer marcar: ");
-            else System.out.println("--MINUTOS INVALIDOS--\nDigite em que minutos quer marcar: ");
-            min = Integer.parseInt(input.nextLine());
-            validarMin = tempo.isMinutoValida(min);
-            i++;
-        }while (!validarMin);
+
+        // minutes
+        valido = false;
+        while (!valido) {
+            System.out.println("Digite em que minutos quer marcar: ");
+            try {
+                min = Integer.parseInt(input.nextLine().trim());
+                valido = tempo.isMinutoValida(min);
+                if (!valido) System.out.println("--MINUTOS INVALIDOS--");
+            } catch (NumberFormatException e) {
+                System.out.println("--ENTRADA INVALIDA: introduza um numero inteiro--");
+            }
+        }
         tempo.setMinutos(min);
         return tempo;
     }
