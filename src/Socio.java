@@ -190,7 +190,6 @@ public abstract class Socio extends Pessoa {
 
     /**
     * Gets the description of the type of member.
-    *
     * @return the type of member as text
     */
     public abstract String getTipoSocio();

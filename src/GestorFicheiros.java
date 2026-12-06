@@ -179,7 +179,18 @@ public class GestorFicheiros {
         }
     }
 
-    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {
+    /**
+     * Loads the bookings from the object file marcacoes.obj into the given list.
+     * <p>
+     * Each booking is linked to the member and activity already in the lists, which come from the text files.
+     * If a booking's member or activity is not there, the copy saved inside the booking is added to the
+     * corresponding list, so that information is recovered. If the file does not exist, the lists are left unchanged.
+     *
+     * @param listaMarcacoes list that receives the loaded bookings
+     * @param listaSocios list of members, completed with any member recovered from the bookings
+     * @param listaAtividades list of activities, completed with any activity recovered from the bookings
+     */
+    public static void carregarMarcacoes(ArrayList<Marcacao> listaMarcacoes, ArrayList<Socio> listaSocios, ArrayList<Atividade> listaAtividades) {
         File M = new File("marcacoes.obj");
         if (!M.exists() || !M.isFile()) {
             System.out.println("File marcacoes.obj not found. Starting with an empty list.");
@@ -188,13 +199,45 @@ public class GestorFicheiros {
 
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(M))) {
             ArrayList<Marcacao> lidas = (ArrayList<Marcacao>) ois.readObject();
-            listaMarcacoes.addAll(lidas);
+            for (Marcacao m : lidas) {
+                Socio socio = procurarSocio(listaSocios, m.getSocio().getNumeroSocio());
+                if (socio == null) {                    // not in socios.txt: rebuild it from the booking
+                    socio = m.getSocio();
+                    listaSocios.add(socio);
+                }
+
+                Atividade atividade = procurarAtividade(listaAtividades, m.getAtividade());
+                if (atividade == null) {                // not in atividades.txt: rebuild it from the booking
+                    atividade = m.getAtividade();
+                    listaAtividades.add(atividade);
+                }
+
+                m.setSocio(socio);
+                m.setAtividade(atividade);
+                listaMarcacoes.add(m);
+            }
             System.out.println("Processo concluído. Total de marcações carregadas: " + lidas.size());
         } catch (IOException e) {
             System.out.println("Erro ao ler o ficheiro de marcações: " + e.getMessage());
         } catch (ClassNotFoundException e) {
          System.out.println("Classe não encontrada ao ler marcações: " + e.getMessage());
         }
+    }
+
+    /** Finds a member by number, or returns null. */
+    private static Socio procurarSocio(ArrayList<Socio> lista, int numero) {
+        for (Socio s : lista) {
+            if (s.getNumeroSocio() == numero) return s;
+        }
+        return null;
+    }
+
+    /** Finds the activity in the list that is the same as the given one, or returns null. */
+    private static Atividade procurarAtividade(ArrayList<Atividade> lista, Atividade modelo) {
+        for (Atividade a : lista) {
+            if (a == modelo || a.mesmaAtividade(modelo)) return a;
+        }
+        return null;
     }
 
     public static void guardarMarcacoes(ArrayList<Marcacao> listaMarcacoes) {

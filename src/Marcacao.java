@@ -160,8 +160,8 @@ public class Marcacao implements Serializable {
      */
     @Override
     public String toString(){
-        return "A atividade marcada tem este informacao:\n"+atividade.toString()+
-                "E tem o socio com as informcaoes seguintes:\n"+socio.toString()+
-                "\ne o socio vai pagar no final :"+ precoFinal() +"€.\n";
+        return "+ A atividade marcada tem esta informação:\n\n"+atividade.toString()+
+                "\nE tem o socio com as informcaoes seguintes:\n"+socio.toString()+
+                "\ne o socio vai pagar para esta marcacao :"+ precoFinal() +"€.\n";
     }
 }

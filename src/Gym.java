@@ -49,7 +49,7 @@ public class Gym {
         System.out.println("6 - Listar Marcaçoes");
         System.out.println("7 - Resumo De Atividades");
         System.out.println("8 - Atividade mais popular");
-        System.out.println("9 - Vantagens que tem com o desconto");
+        System.out.println("9 - Valores dos Socios");
         System.out.println("10 - Faturação");
         System.out.println("11 - O sócio que mais poupou");
 
@@ -338,11 +338,15 @@ public class Gym {
      * @param input Scanner name
      */
     public void listarMarcacoes(Scanner input) {
-        if (marcacoes.isEmpty()) System.out.println("Nenhuma Marcacao Grupo Feita");
-        else {
-            for (Marcacao m : marcacoes) {
-                System.out.println(m.toString());
-            }
+        if (marcacoes.isEmpty()){
+            System.out.println("Nenhuma Marcacao Grupo Feita");
+            return;
+        }
+        ArrayList<Marcacao> ordenadas = new ArrayList<>(marcacoes); // sort a copy
+        ordenadas.sort((a, b) -> Double.compare(b.getCustoFinal(), a.getCustoFinal()));
+        System.out.println("\n--- Marcacoes por custo final (maior para menor) ---");
+        for (Marcacao m : ordenadas) {
+            System.out.println(m);
         }
     }
 
@@ -620,7 +624,7 @@ public class Gym {
         GestorFicheiros.carregarInstrutores(instrutores);
         GestorFicheiros.carregarSocios(socios);
         GestorFicheiros.carregarAtividades(atividades);
-        GestorFicheiros.carregarMarcacoes(marcacoes);
+        GestorFicheiros.carregarMarcacoes(marcacoes,socios,atividades);
     }
 
     /**

@@ -133,6 +133,20 @@ public abstract class Atividade implements Serializable {
         this.instrutor = instrutor;
     }
 
+    /**
+     * Checks if another activity is the same one (same type, date, time, instructor and price).
+     *
+     * @param outra activity to compare with
+     * @return true if both describe the same activity
+     */
+    public boolean mesmaAtividade(Atividade outra) {
+        return getTipoAtividade().equals(outra.getTipoAtividade())
+                && getDate().toString().equals(outra.getDate().toString())
+                && getTempo().toString().equals(outra.getTempo().toString())
+                && getInstrutor().equals(outra.getInstrutor())
+                && getPreco() == outra.getPreco();
+    }
+
     public abstract String getTipoAtividade();
     public abstract String getResumoCurto();
 }

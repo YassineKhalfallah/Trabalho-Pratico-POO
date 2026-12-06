@@ -120,7 +120,7 @@ public class AulaDeGrupo extends Atividade{
         return "Aula de grupo marcada para " + tempo.getHoras() +
                 "h e " + tempo.getMinutos() +
                 "min\nno dia : "+date.getDia()+"/"+date.getMes()+"/"+date.getAno()+
-                "\ntem duração de :"+ duracao +" min"+
+                "\ntem duração de: "+ duracao +" min"+
                 "\ndo tipo " + tipoAula.toUpperCase() +
                 ".\nO instrutor é "+ instrutor +
                 ",\ncusta " + preco +
